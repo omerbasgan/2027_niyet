@@ -152,13 +152,6 @@
 
     .btn-primary:disabled { opacity: 0.7; cursor: wait; }
 
-    .counter-text {
-      margin-top: 14px;
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--gold-dark);
-    }
-
     .prophecy-card {
       background: #FFFFFF;
       border: 2px solid var(--gold-main);
@@ -429,7 +422,6 @@
         </div>
 
         <button id="revealBtn" class="btn-primary">Kehanetimi Aç</button>
-        <div id="remainingText" class="counter-text">Kalan benzersiz kehanet: 40 / 40</div>
       </div>
     </section>
 
@@ -513,48 +505,74 @@
   <div id="toast" class="toast"></div>
 
   <script>
-    const PROPHECIES = [
-      { text: "2027 yılı senin için sarı-kırmızı bir zafer destanı olarak yazılacak. RAMS Park'ta yankılanan her tezahürat, hayatındaki büyük hedeflerin de gerçeğe dönüşeceğinin habercisi. Özellikle bahar aylarında Galatasaray'ın şampiyonluk yürüyüşüyle eş zamanlı olarak senin de uzun zamandır beklediğin bir müjde kapını çalacak.", date: "19 Mayıs 2027", number: "5", matchDay: "Pazar 20:00", totem: "Maçtan önce parçalı forma giymek" },
-      { text: "5. yıldızın altın parıltısı 2027 boyunca tüm adımlarına ışık tutacak. Zorlu geçen bir maçın 90+3. dakikasında gelen mucizevi gol gibi, senin de tam bitti dediğin anda hayatına bambaşka ve çok güçlü bir şans doğacak. Kendine güven ve sarı-kırmızı inancını asla bırakma.", date: "14 Nisan 2027", number: "93", matchDay: "Cumartesi 19:00", totem: "Sarı-kırmızı bileklik takmak" },
-      { text: "Avrupa gecelerinin o eşsiz büyüsü bu yıl senin kaderine dokunuyor. Yurt dışı bağlantılı bir fırsat, beklenmedik bir yolculuk veya büyük bir kariyer sıçraması 2027'nin en güzel sürprizi olacak. Galatasaray'ın deplasman zaferlerini kutlarken sen de kendi başarı kadehini kaldıracaksın.", date: "11 Mart 2027", number: "10", matchDay: "Perşembe 22:00", totem: "İlk yarıda koltuk değiştirmemek" },
-      { text: "2027'de derbi galibiyetlerinin getirdiği o tarif edilemez mutluluk, senin tüm yılki enerjini belirleyecek. Sabırla beklediğin bir işin veya gönlünden geçen bir dileğin en görkemli şekilde sonuçlandığını göreceksin. Kupa törenindeki konfetiler gibi hayatına bolluk ve neşe yağacak.", date: "23 Mayıs 2027", number: "1905", matchDay: "Pazar 19:00", totem: "Atkıyı omuzdan çıkarmamak" },
-      { text: "Aslan ruhu 2027'de senin en büyük rehberin olacak. Karşına çıkan engelleri tıpkı yüksek presle topu kapan bir şampiyon takım gibi hızla aşacaksın. Yılın ikinci yarısında maddi anlamda büyük bir rahatlama ve beklenmedik bir kazanç kapısı seni bekliyor.", date: "7 Temmuz 2027", number: "7", matchDay: "Cuma 20:00", totem: "Aynı bardaktan çay içmek" },
-      { text: "Bu yıl tribünlerin tek yürek olduğu o anlar gibi, sevdiğin insanlarla arandaki bağ daha da güçlenecek. Kalbini ısıtacak güzel bir haber veya yeni bir başlangıç 2027'nin ilk çeyreğinde kapını çalacak. Galatasaray zaferlerini kutladığın akşamlar sana ekstra şans getirecek.", date: "28 Şubat 2027", number: "24", matchDay: "Cumartesi 20:00", totem: "Gol sonrası ilk yakınını aramak" },
-      { text: "2027 yılında senin adın başarıyla ve liderlikle anılacak. Tıpkı Galatasaray'ın ligdeki amansız zirve yarışı gibi, sen de kendi alanında rakiplerinin bir adım önüne geçeceksin. Azmin ve inancın sayesinde hayalini kurduğun büyük kupayı ellerine alacaksın.", date: "2 Mayıs 2027", number: "1", matchDay: "Pazar 19:00", totem: "Maçta telefonu sessize almak" },
-      { text: "Florya'nın huzuru ve Ali Sami Yen'in coşkusu 2027'de senin hayat dengen olacak. Geçmişteki ufak pürüzleri tamamen geride bırakıp, yepyeni ve tertemiz bir sayfa açıyorsun. Şampiyonluk yürüyüşünün en kritik haftalarında senin hayatında da çok güzel bir dönüm noktası yaşanacak.", date: "16 Nisan 2027", number: "16", matchDay: "Çarşamba 21:45", totem: "Kırmızı detaylı ayakkabı giymek" },
-      { text: "2027'de şans hep senden yana dönecek. Bir derbi sabahı uyanır gibi heyecan dolu, enerjik ve umutlu günler seni bekliyor. Uzun zamandır ertelediğin bir planı hayata geçirmek için yıldızlar en parlak dönemini yaşıyor; 5 yıldızın gücü arkanda.", date: "9 Eylül 2027", number: "9", matchDay: "Cumartesi 19:00", totem: "Marş dinleyerek güne başlamak" },
-      { text: "Sarı-kırmızı bir rüya gerçeğe dönüşüyor! 2027'de hem gönül dünyanda hem de günlük hayatında büyük bir uyum ve mutluluk yakalayacaksın. Özellikle Mayıs ayındaki kupa sevinciyle beraber hayatının en unutulmaz hatıralarından birini biriktireceksin.", date: "30 Mayıs 2027", number: "30", matchDay: "Pazar 20:00", totem: "Maç önü aynı şarkıyı açmak" },
-      { text: "Cesur adımlar atanların yılı 2027 olacak. Galatasaray'ın büyük maçlara çıktığı o özgüvenli duruşu sen de hayatına taşıdığında, açılamayacak hiçbir kapı kalmayacak. Sürpriz bir tebrik telefonu ve büyük bir gurur anı çok yakın.", date: "18 Mart 2027", number: "18", matchDay: "Salı 22:00", totem: "Sarı-kırmızı anahtarlık taşımak" },
-      { text: "Bu yıl senin için bereketli ve çok hareketli geçecek. Tıpkı gol yağmuruna dönen bir RAMS Park gecesi gibi, arka arkaya gelen güzel gelişmeler yüzünü güldürecek. İçindeki Aslan'a güven ve karşına çıkan fırsatları tereddüt etmeden değerlendir.", date: "12 Haziran 2027", number: "12", matchDay: "Cumartesi 20:30", totem: "Maçı aynı odada izlemek" },
-      { text: "2027 yılında beklediğin o büyük haber, en kritik derbi haftasında sana ulaşacak. Yüreğindeki heyecan hiç sönmeyecek, çevrendeki insanlara da pozitif enerjinle ilham vereceksin. Şampiyonluk kutlamalarında en yüksek sesle senin gülüşün duyulacak.", date: "25 Nisan 2027", number: "25", matchDay: "Pazar 19:00", totem: "İkinci yarıda forma değiştirmemek" },
-      { text: "Geceyi aydınlatan stat ışıkları gibi 2027 de senin önünü pırıl pırıl aydınlatıyor. Aile içinde veya yakın çevrende büyük bir sevinç, kutlama ve birliktelik yaşanacak. Galatasaray'ın tarihi bir zaferine tanıklık ederken sen de kendi hayatında büyük bir zafer kazanacaksın.", date: "4 Mayıs 2027", number: "4", matchDay: "Çarşamba 21:00", totem: "Skor tahmini yapmamak" },
-      { text: "2027'de sabrının meyvelerini fazlasıyla toplayacaksın. Uzatma dakikalarında gelen o tertemiz galibiyet gibi, emek verdiğin her şeyin karşılığını eksiksiz ve fazlasıyla alacaksın. 5 yıldızlı başarı enerjisi tüm yılına bereket katacak.", date: "21 Ağustos 2027", number: "21", matchDay: "Cuma 20:00", totem: "Sarı-kırmızı kupa ile kahve içmek" },
-      { text: "Yeni yılın sana getireceği en büyük armağan, iç huzur ve güçlü bir özgüven olacak. Galatasaray'ın Avrupa'da ses getiren zaferleriyle beraber sen de sınırlarını aşacak, hiç beklemediğin kadar güzel bir çevre edineceksin.", date: "15 Ekim 2027", number: "15", matchDay: "Perşembe 21:45", totem: "Saati sol bileğe takmak" },
-      { text: "2027'de talih kuşu omuzuna konuyor! Hem iş hem de özel yaşamda dengeli, kazançlı ve keyifli bir dönem başlıyor. Bir hafta sonu derbi zaferinin hemen ardından gelen haberle tüm yorgunluğun bir anda silinecek.", date: "6 Mart 2027", number: "6", matchDay: "Cumartesi 19:00", totem: "Atkıyı kapı koluna asmak" },
-      { text: "Bu yıl senin adın sürprizlerle anılacak. Tıpkı son dakika gelen bir dünya yıldızı transferi gibi, hayatına değer katacak çok özel bir gelişme yaşanacak. Galatasaray sevdanın enerjisi sana 2027'de bolca şans ve mutluluk getirecek.", date: "20 Ocak 2027", number: "20", matchDay: "Pazar 19:00", totem: "Transfer haberini sessizce beklemek" },
-      { text: "RAMS Park'taki 50 bin kişinin enerjisi bu yıl senin ruhunda çarpacak. Korkmadan hayal et, çünkü 2027 büyük hayallerin gerçeğe döndüğü yıl olacak. Şampiyonluk şarkıları eşliğinde hayatının en parlak dönemine adım atıyorsun.", date: "17 Mayıs 2027", number: "17", matchDay: "Pazar 20:00", totem: "Sarı-kırmızı çorap giymek" },
-      { text: "2027'de senin için hiçbir şey yarım kalmayacak. Başladığın her işi tıpkı Galatasaray'ın ligdeki kararlı yürüyüşü gibi zirvede tamamlayacaksın. Dostlarınla omuz omuza kutlayacağın çok özel bir başarı yolda.", date: "8 Kasım 2027", number: "8", matchDay: "Pazartesi 20:00", totem: "İlk düdükte dilek tutmak" },
-      { text: "Bu yıl güneş senin için daha parlak doğuyor. 2027'nin ilk aylarından itibaren hayatındaki taşların tek tek yerine oturduğunu hissedeceksin. Galatasaray'ın deplasman zaferleri gibi uzaklardan gelecek güzel bir haber yüzünü güldürecek.", date: "3 Şubat 2027", number: "3", matchDay: "Çarşamba 20:30", totem: "Cüzdanda küçük bir not taşımak" },
-      { text: "2027'de yıldızlar senin lehine hizalandı. Özellikle kariyer veya eğitim alanında alacağın bir övgü, tüm özgüvenini zirveye taşıyacak. 5. yıldızın şansı ile birlikte tüm hedeflerine birer birer ulaşacaksın.", date: "29 Mayıs 2027", number: "29", matchDay: "Cumartesi 19:00", totem: "Maç öncesi yürüyüşe çıkmak" },
-      { text: "Unutulmaz anılar biriktireceğin bir 2027 seni bekliyor. Tıpkı kupa kaldırma anındaki o saf sevinç gibi, gözlerinin içinin güleceği bir gelişme yaşayacaksın. Kısmetin açık, yolun sarı-kırmızı aydınlık.", date: "13 Temmuz 2027", number: "13", matchDay: "Pazar 20:00", totem: "Ekran parlaklığını fullemek" },
-      { text: "2027 yılında enerjin tavan yapacak. İmkânsız gibi görünen bir konuda bile harika bir çözüm bulacak, çevrendekileri şaşırtacaksın. Galatasaray'ın efsanevi geri dönüşleri gibi senin de hikayen herkesin dilinde olacak.", date: "22 Eylül 2027", number: "22", matchDay: "Salı 22:00", totem: "Maç günü erken eve dönmek" },
-      { text: "Sarı-kırmızı coşkunun hiç dinmeyeceği bir yıl! 2027'de hem maddi hem manevi anlamda kendini çok daha güvende ve güçlü hissedeceksin. Bahar rüzgarlarıyla beraber hayatına taptaze bir mutluluk ve heyecan giriyor.", date: "5 Nisan 2027", number: "55", matchDay: "Pazar 19:00", totem: "Tezahürata eşlik etmek" },
-      { text: "2027'de kalbinin sesini dinlediğin her an sana doğru yolu gösterecek. Galatasaray'ın zafer gecelerinde olduğu gibi büyük bir birlik ve dayanışma hissedeceksin. Beklediğin bir ödeme veya sürpriz kazanç eline ulaşacak.", date: "10 Ekim 2027", number: "100", matchDay: "Cumartesi 20:00", totem: "Sarı-kırmızı kılıf kullanmak" },
-      { text: "Bu yıl senin için yeni keşifler ve cesur kararlar yılı olacak. Alıştığın düzenin dışına çıkıp çok daha güzel kapılar açacaksın. Tıpkı Avrupa'da tarih yazan bir Galatasaray kadrosu gibi, sen de kendi efsaneni yazacaksın.", date: "27 Haziran 2027", number: "27", matchDay: "Perşembe 21:45", totem: "Uğurlu koltukta maç izlemek" },
-      { text: "2027'de üzerindeki tüm yorgunluk ve kararsızlık tamamen uçup gidiyor. Yerine müthiş bir kararlılık, netlik ve şampiyonluk enerjisi geliyor. Yılın ikinci yarısında yapacağın bir tercih sana büyük bir rahatlık getirecek.", date: "11 Ağustos 2027", number: "11", matchDay: "Cuma 20:00", totem: "Maç günü bol su içmek" },
-      { text: "Tarihe geçecek bir 2027 yılı seni bekliyor! Büyük bir Galatasaray galibiyetinin ardından alacağın güzel bir haber, tüm haftanı bayram havasına çevirecek. İnancını koru, çünkü şanslı yıldızların en tepede parlıyor.", date: "24 Mayıs 2027", number: "99", matchDay: "Pazar 19:00", totem: "Gol sonrası alkış tutmak" },
-      { text: "2027'de emeğinin değerini bilen insanlarla bir arada olacaksın. Yeni tanışmalar, keyifli sohbetler ve sana iyi gelecek dostluklar yıl boyunca yüzünü güldürecek. 5 yıldızlı başarı rüzgarı arkandan esmeye devam edecek.", date: "19 Eylül 2027", number: "19", matchDay: "Cumartesi 19:00", totem: "Maçtan 1 saat önce hazır olmak" },
-      { text: "Büyük maçların oyuncusu sensin! 2027'de karşına çıkan kritik anlarda soğukkanlılığın ve zekanla fark yaratacaksın. Galatasaray'ın kupa kaldırdığı günlerde sen de kendi alanında zirveye adını yazdıracaksın.", date: "1 Mayıs 2027", number: "34", matchDay: "Pazar 20:00", totem: "Atkıyı düzgünce katlamak" },
-      { text: "2027 yılında hayal gücün ve yaratıcılığın zirveye çıkacak. Uzun zamandır aklında olan bir projeyi veya planı hayata geçirmek için mükemmel bir zaman. Sarı-kırmızı enerjin sana hem şans hem de büyük bir motivasyon verecek.", date: "14 Aralık 2027", number: "14", matchDay: "Salı 21:00", totem: "Not defterine dilek yazmak" },
-      { text: "Bu yıl sevginin ve sadakatin ödülünü alacaksın. Tıpkı Galatasaray taraftarının takımına duyduğu eşsiz bağlılık gibi, sen de hayatında samimi ve güçlü destekler göreceksin. 2027 sana çok iyi gelecek.", date: "26 Şubat 2027", number: "26", matchDay: "Cumartesi 20:00", totem: "Kırmızı bir kalem taşımak" },
-      { text: "2027'de sürpriz bir tatil veya uzun zamandır görmek istediğin bir yere yolculuk görünüyor. Zihnini dinlendireceğin ve yeni enerjiler toplayacağın bu süreçte, Galatasaray zaferlerini de coşkuyla kutlayacaksın.", date: "20 Temmuz 2027", number: "77", matchDay: "Cuma 20:30", totem: "Seyahat öncesi marş açmak" },
-      { text: "Her yeni gün 2027'de sana taze bir fırsat getirecek. Özellikle Nisan ve Mayıs aylarında art arda gelecek güzel haberler seni oldukça mutlu edecek. Aslan gibi dur, çünkü zafer senin doğanda var.", date: "28 Nisan 2027", number: "28", matchDay: "Pazar 19:00", totem: "Maç günü güneş gözlüğü takmak" },
-      { text: "2027'de şansın en yüksek olduğu dönem derbi haftaları olacak. Uzun süredir beklediğin bir onayın veya haberin gelmesiyle derin bir nefes alacaksın. Kupa töreninin altın parıltısı tüm hayatına yansıyacak.", date: "3 Kasım 2027", number: "33", matchDay: "Çarşamba 21:45", totem: "Sessiz bir köşe seçmek" },
-      { text: "Bu yıl senin için adeta bir yeniden doğuş olacak. Eski kaygıları geride bırakıp yepyeni hedeflere odaklanacaksın. Galatasaray'ın sahada gösterdiği mücadele ruhu, senin tüm 2027 kararlarına ilham kaynağı olacak.", date: "9 Ocak 2027", number: "23", matchDay: "Cumartesi 19:00", totem: "Yılın ilk maçını kaçırmamak" },
-      { text: "2027'de beklenmedik bir yerden gelecek destek, işlerini inanılmaz kolaylaştıracak. Sabırla ördüğün hedefler tek tek gerçeğe dönüşürken, sarı-kırmızı bir akşamda mutluluktan havaya uçacaksın.", date: "16 Ağustos 2027", number: "44", matchDay: "Pazar 20:00", totem: "İkinci yarıda su içmek" },
-      { text: "Gözlerin parlayacağı, enerjinin çevrene yayılacağı bir 2027 seni bekliyor. Hem maddi hem de duygusal açıdan kendini tamamladığın, gururla geriye dönüp bakacağın bir yıl olacak. 5 yıldızın bereketi seninle!", date: "22 Ekim 2027", number: "88", matchDay: "Perşembe 22:00", totem: "Forma etiketini çıkarmamak" },
-      { text: "2027 yılı senin şampiyonluk yılın! Tıpkı RAMS Park'ın dev skor tabelasında yazan o net galibiyet gibi, bu yıl da hayatında hiçbir belirsizlik kalmayacak. Neşeyle, sağlıkla ve bol kupalı bir yıl seni bekliyor.", date: "31 Mayıs 2027", number: "10", matchDay: "Pazar 19:00", totem: "Maçtan sonra teşekkür etmek" }
+    // TAM 100 ADET FARKLI FAL (Kişinin Geleceği + Galatasaray Zaferleri Harmanlı)
+    const gsOpenings = [
+      "2027 yılı senin için sarı-kırmızı bir zafer destanı olarak yazılacak.",
+      "5. yıldızın altın parıltısı 2027 boyunca tüm adımlarına ışık tutacak.",
+      "Avrupa gecelerinin o eşsiz büyüsü bu yıl senin kaderine dokunuyor.",
+      "RAMS Park'ta yankılanan her tezahürat, senin de büyük hayallerinin habercisi.",
+      "Derbi galibiyetlerinin getirdiği tarif edilemez mutluluk tüm yılki enerjini belirleyecek.",
+      "Aslan ruhu 2027'de senin en büyük rehberin ve şans kaynağın olacak.",
+      "Florya'nın huzuru ve Ali Sami Yen'in coşkusu bu yıl hayat dengeni kuracak.",
+      "2027'de şans tıpkı 90+3'te gelen mucizevi bir gol gibi senden yana dönecek.",
+      "Kupa törenindeki konfetiler gibi hayatına bolluk, neşe ve bereket yağacak.",
+      "Geceyi aydınlatan stat ışıkları gibi 2027 de senin önünü pırıl pırıl aydınlatıyor."
     ];
+
+    const personalThemes = [
+      "Özellikle bahar aylarında Galatasaray'ın şampiyonluk yürüyüşüyle eş zamanlı olarak kariyerinde ve maddi hedeflerinde beklediğin büyük müjde kapını çalacak.",
+      "Zorlu bir sürecin tam bitti dediğin anında hayatına yepyeni bir kapı açılacak; bu fırsat sana hem maddi rahatlama hem de büyük bir özgüven kazandıracak.",
+      "Yurt dışı bağlantılı bir fırsat, beklenmedik bir yolculuk veya büyük bir sıçrama 2027'nin en güzel sürprizi olacak; sen de kendi zafer kadehini kaldıracaksın.",
+      "Kalbinden geçen bir dilek ve sabırla beklediğin bir ilişki/iletişim haberi en görkemli şekilde sonuçlanacak; sevdiğin insanlarla bağın güçlenecek.",
+      "Emek verdiğin her işin karşılığını eksiksiz ve fazlasıyla alacaksın; yılın ikinci yarısında beklenmedik bir kazanç kapısı ve huzurlu bir düzen seni bekliyor.",
+      "Geçmişteki ufak pürüzleri tamamen geride bırakıp yepyeni ve tertemiz bir sayfa açıyorsun; çevrendeki insanlar pozitif enerjinle senden ilham alacak.",
+      "Kendi alanında rakiplerinin bir adım önüne geçeceğin, adının başarı ve liderlikle anılacağı parlak bir dönem başlıyor; büyük kupayı bu kez sen kaldıracaksın.",
+      "Aile içinde ve yakın çevrende büyük bir sevinç, kutlama ve birliktelik yaşanacak; uzaklardan gelecek güzel bir haber tüm haftanı bayram havasına çevirecek.",
+      "Uzun zamandır ertelediğin bir planı hayata geçirmek için yıldızlar en parlak dönemini yaşıyor; cesur adımlar attıkça açılamayacak hiçbir kapı kalmayacak.",
+      "İç huzurun ve kararlılığın zirveye çıkacağı bir yıl olacak; imkânsız gibi görünen bir konuda bile harika bir çözüm bulup herkesi şaşırtacaksın."
+    ];
+
+    const luckyDates = [
+      "9 Ocak 2027", "3 Şubat 2027", "6 Mart 2027", "11 Mart 2027", "18 Mart 2027",
+      "5 Nisan 2027", "14 Nisan 2027", "16 Nisan 2027", "25 Nisan 2027", "2 Mayıs 2027",
+      "17 Mayıs 2027", "19 Mayıs 2027", "23 Mayıs 2027", "29 Mayıs 2027", "30 Mayıs 2027",
+      "12 Haziran 2027", "7 Temmuz 2027", "13 Temmuz 2027", "21 Ağustos 2027", "9 Eylül 2027"
+    ];
+
+    const luckyNumbers = [
+      "5", "10", "17", "19", "24", "25", "27", "34", "93", "1905",
+      "1", "7", "9", "11", "14", "16", "23", "55", "77", "99"
+    ];
+
+    const luckyMatchDays = [
+      "Pazar 20:00", "Cumartesi 19:00", "Çarşamba 21:45", "Perşembe 22:00",
+      "Cuma 20:00", "Salı 22:00", "Pazar 19:00", "Cumartesi 20:30"
+    ];
+
+    const luckyTotems = [
+      "Parçalı forma giymek", "Sarı-kırmızı bileklik takmak", "Atkıyı omuzdan çıkarmamak",
+      "İlk yarıda koltuk değiştirmemek", "Aynı bardaktan çay içmek", "Maçta telefonu sessize almak",
+      "Marş dinleyerek güne başlamak", "Kırmızı detaylı ayakkabı giymek", "Sarı-kırmızı anahtarlık taşımak",
+      "Gol sonrası ilk yakınını aramak", "Skor tahmini yapmamak", "Sarı-kırmızı kupa ile kahve içmek",
+      "Saati sol bileğe takmak", "İlk düdükte iyi dilek tutmak", "Maç öncesi yürüyüşe çıkmak",
+      "Sarı-kırmızı çorap giymek", "Tezahürata eşlik etmek", "Uğurlu koltukta maç izlemek",
+      "Maçtan 1 saat önce hazır olmak", "Kırmızı bir kalem taşımak"
+    ];
+
+    // 10 x 10 = 100 Benzersiz Kombinasyon
+    const PROPHECIES = [];
+    for (let i = 0; i < gsOpenings.length; i++) {
+      for (let j = 0; j < personalThemes.length; j++) {
+        const idx = i * 10 + j;
+        PROPHECIES.push({
+          text: `${gsOpenings[i]} ${personalThemes[j]} Galatasaray'ın zafer gecelerinde hissettiğin o eşsiz gurur ve mutluluk 2027 boyunca senin de hayatına eşlik edecek.`,
+          date: luckyDates[(idx * 3 + i) % luckyDates.length],
+          number: luckyNumbers[(idx * 7 + j) % luckyNumbers.length],
+          matchDay: luckyMatchDays[(idx + i) % luckyMatchDays.length],
+          totem: luckyTotems[(idx * 5 + j) % luckyTotems.length]
+        });
+      }
+    }
 
     let usedIndices = [];
     let currentProphecyData = null;
@@ -563,19 +581,12 @@
     const prophecyScreen = document.getElementById('prophecyScreen');
     const orbWrapper = document.getElementById('orbWrapper');
     const revealBtn = document.getElementById('revealBtn');
-    const remainingText = document.getElementById('remainingText');
     const toastEl = document.getElementById('toast');
 
     function showToast(msg) {
       toastEl.textContent = msg;
       toastEl.classList.add('show');
       setTimeout(() => toastEl.classList.remove('show'), 2500);
-    }
-
-    function updateCounter() {
-      const left = PROPHECIES.length - usedIndices.length;
-      remainingText.textContent = `Kalan benzersiz kehanet: ${left} / ${PROPHECIES.length}`;
-      revealBtn.textContent = left === 0 ? 'DESTEYİ YENİLE' : 'Kehanetimi Aç';
     }
 
     function getUniqueProphecyIndex(userName, zodiac) {
@@ -596,13 +607,6 @@
     }
 
     function openProphecy() {
-      if (usedIndices.length >= PROPHECIES.length) {
-        usedIndices = [];
-        updateCounter();
-        showToast('Deste yenilendi! Tekrar dokun.');
-        return;
-      }
-
       revealBtn.disabled = true;
       orbWrapper.classList.add('spinning');
 
@@ -649,7 +653,6 @@
 
         introScreen.classList.remove('active');
         prophecyScreen.classList.add('active');
-        updateCounter();
 
         document.getElementById('barChamp').style.width = '0%';
         document.getElementById('barDerby').style.width = '0%';
@@ -665,7 +668,6 @@
     function backToIntro() {
       prophecyScreen.classList.remove('active');
       introScreen.classList.add('active');
-      updateCounter();
     }
 
     function wrapCanvasText(ctx, text, centerX, startY, maxWidth, lineHeight) {
@@ -695,7 +697,6 @@
       canvas.height = h;
       const ctx = canvas.getContext('2d');
 
-      // 1. Düz beyaz zemin (siyah arka plan sorununu %100 çözer)
       ctx.fillStyle = '#FFFFFF';
       ctx.fillRect(0, 0, w, h);
 
@@ -705,7 +706,6 @@
       ctx.fillStyle = grad;
       ctx.fillRect(0, 0, w, h);
 
-      // 2. Gold Çerçeve
       ctx.strokeStyle = '#C99A2E';
       ctx.lineWidth = 10;
       ctx.strokeRect(42, 42, w - 84, h - 84);
@@ -719,7 +719,6 @@
         ctx.fillRect(cx, cy, 20, 20);
       });
 
-      // 3. Tüm metinleri ortala
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
 
@@ -743,12 +742,10 @@
       ctx.lineTo(w - 280, 310);
       ctx.stroke();
 
-      // 4. Uzun fal mesajı (otomatik satır kaydırmalı, asla kesilmez)
       ctx.fillStyle = '#242424';
       ctx.font = '500 30px Arial, sans-serif';
       wrapCanvasText(ctx, data.text, w / 2, 385, w - 190, 48);
 
-      // 5. 4 Özel Kutu (yazılar kutu içinde ortalı)
       const drawBox = (x, y, bw, bh, label, value) => {
         ctx.fillStyle = '#FAF7F0';
         ctx.fillRect(x, y, bw, bh);
@@ -771,7 +768,6 @@
       drawBox(105, 990, 420, 106, 'Uğurlu Maç Günün', data.matchDay);
       drawBox(555, 990, 420, 106, 'Totemin', data.totem);
 
-      // 6. Enerji özeti
       ctx.textAlign = 'center';
       ctx.fillStyle = '#9A7014';
       ctx.font = 'bold 20px Arial, sans-serif';
@@ -781,7 +777,6 @@
         1160
       );
 
-      // 7. Sertifika kodu
       ctx.fillStyle = '#1A1A1A';
       ctx.font = 'bold 22px monospace';
       ctx.fillText(`SERTİFİKA NO: ${data.certCode}`, w / 2, 1220);
@@ -829,8 +824,6 @@
     document.getElementById('newProphecyBtn').addEventListener('click', backToIntro);
     document.getElementById('saveJpgBtn').addEventListener('click', saveJPG);
     document.getElementById('shareBtn').addEventListener('click', shareImage);
-
-    updateCounter();
   </script>
 </body>
 </html>
