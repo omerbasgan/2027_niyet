@@ -1,0 +1,1665 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Galatasaray 2027 VIP Kahin | 5 Yıldızlı Kehanet</title>
+    <!-- Google Fonts: Plus Jakarta Sans & Playfair Display -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        /* =====================================================================
+           TEMEL DEĞİŞKENLER — BEYAZ & ALTIN VIP TEMA
+           ===================================================================== */
+        :root {
+            --bg-white: #FFFFFF;
+            --bg-ivory: #FAF7F0;
+            --bg-cream: #F3EDE0;
+            --gold: #C99A2E;
+            --gold-deep: #9A7014;
+            --gold-light: #E2C15A;
+            --gold-dark: #9A7014;
+            --crimson: #8C1D24;
+            --text-dark: #1A1A1A;
+            --text-muted: #524A3E;
+            --border-gold: rgba(201, 154, 46, 0.48);
+            --font-display: 'Playfair Display', Georgia, serif;
+            --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            --font-ui: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html, body {
+            min-height: 100%;
+            width: 100%;
+            overflow-x: hidden;
+            background: radial-gradient(circle at 50% 18%, var(--bg-white) 0%, var(--bg-ivory) 55%, var(--bg-cream) 100%);
+            color: var(--text-dark);
+            font-family: var(--font-body);
+            -webkit-font-smoothing: antialiased;
+        }
+
+        body {
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            position: relative;
+        }
+
+        /* =====================================================================
+           ARKA PLAN ALTIN TOZ & KONFETİ CANVAS KATMANLARI
+           ===================================================================== */
+        #bg-canvas, #confetti-canvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+        #bg-canvas { z-index: 1; }
+        #confetti-canvas { z-index: 60; }
+
+        /* =====================================================================
+           ALTIN VARAK TİPOGRAFİ
+           ===================================================================== */
+        .gold-foil {
+            background: linear-gradient(125deg, var(--gold-dark) 0%, var(--gold) 28%, var(--gold-light) 50%, var(--gold-deep) 74%, var(--gold-dark) 100%);
+            background-size: 220% auto;
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: foilFlow 7s linear infinite;
+        }
+
+        @keyframes foilFlow {
+            0% { background-position: 0% center; }
+            100% { background-position: 220% center; }
+        }
+
+        /* =====================================================================
+           2 AYRI EKRAN YÖNETİMİ
+           ===================================================================== */
+        .screen {
+            position: relative;
+            z-index: 10;
+            width: 100%;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem 1rem 2rem;
+            transition: opacity 0.45s cubic-bezier(0.2, 0.8, 0.2, 1), transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+
+        .screen-hidden {
+            display: none !important;
+            opacity: 0;
+            transform: scale(0.96);
+        }
+
+        .screen-fade-out {
+            opacity: 0;
+            transform: scale(0.95);
+            pointer-events: none;
+        }
+
+        .screen-enter {
+            animation: screenReveal 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        @keyframes screenReveal {
+            0% { opacity: 0; transform: translateY(20px) scale(0.96); }
+            100% { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        /* =====================================================================
+           1. EKRAN: ANA KÜRE EKRANI
+           ===================================================================== */
+        .home-header {
+            text-align: center;
+            max-width: 680px;
+            margin-bottom: 0.75rem;
+        }
+
+        .top-badges {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 0.65rem;
+            margin-bottom: 0.9rem;
+        }
+
+        .pill-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            padding: 0.38rem 0.95rem;
+            border-radius: 999px;
+            font-family: var(--font-ui);
+            font-size: 0.72rem;
+            font-weight: 600;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            background: rgba(255, 255, 255, 0.85);
+            border: 1px solid var(--border-gold);
+            color: var(--gold-dark);
+            box-shadow: 0 4px 16px rgba(184, 134, 11, 0.08);
+        }
+
+        .pulse-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--gold);
+            box-shadow: 0 0 6px var(--gold);
+            animation: pulseDot 1.8s ease-in-out infinite;
+        }
+
+        @keyframes pulseDot {
+            0%, 100% { opacity: 0.4; transform: scale(0.85); }
+            50% { opacity: 1; transform: scale(1.25); }
+        }
+
+        .main-title {
+            font-family: var(--font-display);
+            font-size: clamp(1.7rem, 4.8vw, 2.85rem);
+            font-weight: 800;
+            letter-spacing: 0.09em;
+            line-height: 1.2;
+        }
+
+        .gold-divider {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.75rem;
+            width: 100%;
+            max-width: 240px;
+            margin: 0.85rem auto 0;
+        }
+
+        .gold-divider .line {
+            flex: 1;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+        }
+
+        .gold-divider span {
+            color: var(--gold);
+            font-size: 0.85rem;
+        }
+
+        /* MİNİMALİST İNTERAKTİF SVG KRİSTAL KÜRE */
+        .orb-stage {
+            position: relative;
+            width: min(320px, 80vw);
+            height: min(320px, 80vw);
+            margin: 0.4rem auto 1.15rem;
+            cursor: pointer;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+            animation: orbFloat 5s ease-in-out infinite;
+        }
+
+        .orb-halo {
+            position: absolute;
+            inset: 10%;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(212, 175, 55, 0.24) 0%, rgba(230, 200, 110, 0.12) 48%, transparent 72%);
+            filter: blur(20px);
+            transition: transform 0.5s ease, opacity 0.5s ease;
+        }
+
+        .orb-stage:hover .orb-halo {
+            transform: scale(1.1);
+        }
+
+        .orb-svg {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            z-index: 2;
+            filter: drop-shadow(0 18px 34px rgba(154, 114, 9, 0.18));
+            transition: filter 0.4s ease;
+        }
+
+        .ring-cw {
+            transform-origin: 180px 180px;
+            animation: rotCW 28s linear infinite;
+        }
+
+        .ring-ccw {
+            transform-origin: 180px 180px;
+            animation: rotCCW 20s linear infinite;
+        }
+
+        .orb-spinning .ring-cw { animation: rotCW 0.85s linear infinite !important; }
+        .orb-spinning .ring-ccw { animation: rotCCW 0.65s linear infinite !important; }
+        .orb-spinning .orb-svg {
+            filter: drop-shadow(0 0 28px rgba(212, 175, 55, 0.65)) drop-shadow(0 16px 36px rgba(184, 134, 11, 0.35));
+        }
+
+        @keyframes rotCW {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        @keyframes rotCCW {
+            from { transform: rotate(360deg); }
+            to { transform: rotate(0deg); }
+        }
+        @keyframes orbFloat {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+
+        .home-controls {
+            width: 100%;
+            max-width: 420px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.9rem;
+            text-align: center;
+        }
+
+        .name-input-wrap {
+            width: 100%;
+            max-width: 340px;
+            display: flex;
+            flex-direction: column;
+            gap: 0.45rem;
+        }
+
+        .inputs-row {
+            width: 100%;
+            max-width: 400px;
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 0.65rem;
+        }
+
+        @media (max-width: 440px) {
+            .inputs-row {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .name-label {
+            font-family: var(--font-ui);
+            font-size: 0.72rem;
+            font-weight: 600;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--gold-dark);
+        }
+
+        .name-input, .zodiac-select {
+            width: 100%;
+            padding: 0.84rem 1.1rem;
+            border-radius: 999px;
+            background: #FFFFFF;
+            border: 1.5px solid var(--border-gold);
+            color: var(--text-dark);
+            font-family: var(--font-ui);
+            font-size: 0.92rem;
+            font-weight: 500;
+            text-align: center;
+            outline: none;
+            box-shadow: 0 6px 20px rgba(184, 134, 11, 0.08);
+            transition: border-color 0.28s ease, box-shadow 0.28s ease;
+        }
+
+        .zodiac-select {
+            cursor: pointer;
+            appearance: none;
+            -webkit-appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%239A7014' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 1rem center;
+            padding-right: 2.2rem;
+        }
+
+        .name-input::placeholder {
+            color: #9E8E72;
+            font-style: italic;
+        }
+
+        .name-input:focus, .zodiac-select:focus {
+            border-color: var(--gold);
+            box-shadow: 0 6px 24px rgba(212, 175, 55, 0.22);
+        }
+
+        .status-text {
+            font-family: var(--font-body);
+            font-style: italic;
+            font-size: 0.96rem;
+            color: var(--text-muted);
+            min-height: 1.4rem;
+        }
+
+        /* =====================================================================
+           2. EKRAN: VIP SERTİFİKA FAL KARTI (SVG SÜSLEMELİ)
+           ===================================================================== */
+        .result-card {
+            width: 100%;
+            max-width: 720px;
+            position: relative;
+            background: #FFFFFF;
+            border-radius: 24px;
+            border: 1.5px solid rgba(212, 175, 55, 0.55);
+            box-shadow:
+                0 24px 60px rgba(154, 114, 9, 0.14),
+                0 4px 18px rgba(0, 0, 0, 0.04);
+            padding: 12px;
+            margin-bottom: 1.25rem;
+        }
+
+        .result-card-inner {
+            position: relative;
+            border-radius: 18px;
+            border: 1px solid rgba(212, 175, 55, 0.35);
+            background: linear-gradient(180deg, #FFFFFF 0%, #FCF9F2 100%);
+            padding: clamp(2.1rem, 4.5vw, 3rem) clamp(1.35rem, 4vw, 2.75rem);
+            text-align: center;
+            overflow: hidden;
+        }
+
+        /* SVG Köşe Filigree Süslemeleri */
+        .corner-svg {
+            position: absolute;
+            width: 58px;
+            height: 58px;
+            pointer-events: none;
+            z-index: 2;
+        }
+        .corner-tl { top: 8px; left: 8px; }
+        .corner-tr { top: 8px; right: 8px; transform: scaleX(-1); }
+        .corner-bl { bottom: 8px; left: 8px; transform: scaleY(-1); }
+        .corner-br { bottom: 8px; right: 8px; transform: scale(-1, -1); }
+
+        @media (max-width: 480px) {
+            .corner-svg { width: 42px; height: 42px; }
+        }
+
+        .card-meta-top {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 0.65rem;
+            margin-bottom: 0.9rem;
+        }
+
+        .result-category {
+            font-family: var(--font-ui);
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 0.18em;
+            color: var(--crimson);
+            text-transform: uppercase;
+            padding: 0.25rem 0.85rem;
+            border-radius: 999px;
+            background: rgba(140, 29, 36, 0.06);
+            border: 1px solid rgba(140, 29, 36, 0.2);
+        }
+
+        .result-number {
+            font-family: var(--font-ui);
+            font-size: 0.72rem;
+            font-weight: 600;
+            letter-spacing: 0.12em;
+            color: var(--gold-dark);
+            padding: 0.25rem 0.8rem;
+            border-radius: 999px;
+            background: rgba(212, 175, 55, 0.1);
+            border: 1px solid rgba(212, 175, 55, 0.35);
+        }
+
+        .star-divider-svg {
+            display: block;
+            width: 210px;
+            height: 28px;
+            margin: 0.35rem auto 0.9rem;
+        }
+
+        .result-personal-header {
+            font-family: var(--font-ui);
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            margin-bottom: 0.5rem;
+        }
+
+        .result-personal-header span {
+            color: var(--crimson);
+            font-weight: 700;
+        }
+
+        .zodiac-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+            margin-left: 0.35rem;
+            padding: 0.16rem 0.65rem;
+            border-radius: 999px;
+            background: rgba(201, 154, 46, 0.14);
+            border: 1px solid rgba(201, 154, 46, 0.45);
+            color: var(--gold-dark);
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            vertical-align: middle;
+        }
+
+        .result-title {
+            font-family: var(--font-display);
+            font-size: clamp(1.38rem, 3.8vw, 2.05rem);
+            font-weight: 700;
+            line-height: 1.28;
+            margin-bottom: 1.15rem;
+        }
+
+        .result-text {
+            font-family: var(--font-body);
+            font-style: normal;
+            font-weight: 500;
+            font-size: clamp(0.98rem, 2.15vw, 1.12rem);
+            line-height: 1.85;
+            color: var(--text-dark);
+            max-width: 600px;
+            margin: 0 auto 1.65rem;
+        }
+
+        /* 4 VIP Bilgi Kutucuğu (Uğurlu Tarih dahil) */
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 0.85rem;
+            margin-bottom: 1.15rem;
+            text-align: center;
+        }
+
+        @media (max-width: 520px) {
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .info-box {
+            background: #FFFFFF;
+            border: 1px solid rgba(212, 175, 55, 0.38);
+            border-radius: 14px;
+            padding: 0.9rem 0.95rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.3rem;
+            box-shadow: 0 4px 12px rgba(154, 114, 9, 0.05);
+        }
+
+        .info-box.featured {
+            background: linear-gradient(135deg, #FFFDF7 0%, #FBF3DC 100%);
+            border-color: var(--gold);
+        }
+
+        .info-label {
+            font-family: var(--font-ui);
+            font-size: 0.65rem;
+            font-weight: 700;
+            letter-spacing: 0.15em;
+            color: var(--gold-dark);
+            text-transform: uppercase;
+        }
+
+        .info-value {
+            font-family: var(--font-body);
+            font-weight: 600;
+            font-size: 0.96rem;
+            color: var(--text-dark);
+            line-height: 1.35;
+        }
+
+        .info-box.featured .info-value {
+            color: var(--crimson);
+            font-weight: 700;
+        }
+
+        /* 2027 UĞUR / ENERJİ YÜZDE ÇUBUKLARI */
+        .energy-section {
+            margin-top: 1.3rem;
+            margin-bottom: 1.3rem;
+            padding: 1.15rem 1.25rem;
+            border-radius: 16px;
+            background: #FFFFFF;
+            border: 1px solid rgba(201, 154, 46, 0.35);
+            text-align: left;
+            box-shadow: 0 4px 14px rgba(154, 114, 9, 0.04);
+        }
+
+        .energy-section-title {
+            font-family: var(--font-ui);
+            font-size: 0.68rem;
+            font-weight: 700;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--gold-dark);
+            text-align: center;
+            margin-bottom: 0.9rem;
+        }
+
+        .energy-row {
+            margin-bottom: 0.78rem;
+        }
+
+        .energy-row:last-child {
+            margin-bottom: 0;
+        }
+
+        .energy-meta {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 0.84rem;
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 0.35rem;
+        }
+
+        .energy-pct {
+            color: var(--crimson);
+            font-weight: 700;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .energy-track {
+            width: 100%;
+            height: 8px;
+            border-radius: 999px;
+            background: rgba(201, 154, 46, 0.16);
+            overflow: hidden;
+        }
+
+        .energy-fill {
+            height: 100%;
+            width: 0%;
+            border-radius: 999px;
+            background: linear-gradient(90deg, var(--gold-dark) 0%, var(--gold) 50%, var(--gold-light) 100%);
+            transition: width 1s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        /* VIP SERTİFİKA DOĞRULAMA KODU & MİNİ BARKOD/MÜHÜR */
+        .cert-footer-verify {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.85rem;
+            padding-top: 1.05rem;
+            margin-top: 0.5rem;
+            border-top: 1px dashed rgba(201, 154, 46, 0.45);
+        }
+
+        .cert-code-block {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 0.15rem;
+            text-align: left;
+        }
+
+        .cert-code-label {
+            font-size: 0.62rem;
+            font-weight: 700;
+            letter-spacing: 0.16em;
+            color: var(--gold-dark);
+            text-transform: uppercase;
+        }
+
+        .cert-code-val {
+            font-family: var(--font-ui);
+            font-size: 0.92rem;
+            font-weight: 800;
+            letter-spacing: 0.14em;
+            color: var(--text-dark);
+        }
+
+        .cert-barcode-svg {
+            height: 30px;
+            width: 118px;
+            opacity: 0.85;
+        }
+
+        @media (max-width: 480px) {
+            .cert-footer-verify {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+            }
+            .cert-code-block {
+                align-items: center;
+            }
+        }
+
+        /* =====================================================================
+           BUTONLAR
+           ===================================================================== */
+        .btn-gold {
+            position: relative;
+            overflow: hidden;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.55rem;
+            padding: 0.92rem 2rem;
+            border: none;
+            border-radius: 999px;
+            background: linear-gradient(135deg, var(--gold-dark) 0%, var(--gold) 45%, var(--gold-light) 100%);
+            color: #FFFFFF;
+            font-family: var(--font-ui);
+            font-size: 0.82rem;
+            font-weight: 700;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            cursor: pointer;
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.18);
+            box-shadow: 0 10px 24px rgba(184, 134, 11, 0.28);
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .btn-gold:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 14px 30px rgba(184, 134, 11, 0.38);
+        }
+
+        .btn-gold:active {
+            transform: translateY(0) scale(0.98);
+        }
+
+        .btn-gold:disabled {
+            opacity: 0.65;
+            cursor: wait;
+        }
+
+        .btn-outline {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            padding: 0.88rem 1.45rem;
+            border-radius: 999px;
+            background: #FFFFFF;
+            border: 1.5px solid var(--gold);
+            color: var(--gold-dark);
+            font-family: var(--font-ui);
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            cursor: pointer;
+            box-shadow: 0 4px 14px rgba(184, 134, 11, 0.08);
+            transition: all 0.25s ease;
+        }
+
+        .btn-outline:hover {
+            background: #FCF7E8;
+            transform: translateY(-2px);
+        }
+
+        .result-actions {
+            width: 100%;
+            max-width: 720px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            justify-content: center;
+        }
+
+        @media (max-width: 560px) {
+            .result-actions {
+                flex-direction: column;
+            }
+            .result-actions button {
+                width: 100%;
+            }
+        }
+
+        /* =====================================================================
+           TOAST BİLDİRİM & ALT BİLGİ
+           ===================================================================== */
+        .toast {
+            position: fixed;
+            top: 1.25rem;
+            left: 50%;
+            transform: translate(-50%, -150%);
+            opacity: 0;
+            z-index: 90;
+            padding: 0.72rem 1.4rem;
+            border-radius: 999px;
+            background: #231F1A;
+            border: 1px solid var(--gold);
+            color: #F9E29C;
+            font-family: var(--font-ui);
+            font-size: 0.76rem;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.22);
+            transition: transform 0.32s ease, opacity 0.32s ease;
+            pointer-events: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .toast.show {
+            transform: translate(-50%, 0);
+            opacity: 1;
+        }
+
+        .site-footer {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            padding: 0.65rem 1rem 1.35rem;
+            font-family: var(--font-ui);
+            font-size: 0.76rem;
+            letter-spacing: 0.04em;
+            color: var(--text-muted);
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="bg-canvas"></canvas>
+    <canvas id="confetti-canvas"></canvas>
+
+    <!-- Zarif Bildirim (Toast) -->
+    <div id="toast" class="toast" role="status" aria-live="polite">
+        <span>✦</span>
+        <span id="toast-msg">İşlem tamamlandı.</span>
+    </div>
+
+    <!-- =====================================================================
+         1. EKRAN: ANA KÜRE EKRANI
+         ===================================================================== -->
+    <main id="screen-home" class="screen">
+        <header class="home-header">
+            <div class="top-badges">
+                <div class="pill-badge">
+                    <span class="pulse-dot"></span>
+                    <span>Kalan Kehanet: <strong id="home-remaining">40</strong> / 40</span>
+                </div>
+            <h1 class="main-title gold-foil">GALATASARAY 2027</h1>
+            <p style="font-family: var(--font-ui); font-size: 0.8rem; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold-dark); margin-top: 0.35rem;">VIP Yeni Yıl Kehaneti</p>
+            <div class="gold-divider">
+                <div class="line"></div>
+                <span>✦</span>
+                <div class="line"></div>
+            </div>
+        </header>
+
+        <!-- Minimalist İnteraktif SVG Kristal Küre (İçinde SADECE 5 yıldız + 2027) -->
+        <div id="orb-stage" class="orb-stage" role="button" tabindex="0" aria-label="Kristal küreye dokun ve 2027 kehanetini aç">
+            <div class="orb-halo"></div>
+            <svg viewBox="0 0 360 360" class="orb-svg" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <radialGradient id="glassWhiteGold" cx="35%" cy="28%" r="72%">
+                        <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.98" />
+                        <stop offset="55%" stop-color="#FCF9F2" stop-opacity="0.92" />
+                        <stop offset="88%" stop-color="#F2E7CA" stop-opacity="0.88" />
+                        <stop offset="100%" stop-color="#E2C87E" stop-opacity="0.92" />
+                    </radialGradient>
+
+                    <linearGradient id="goldStroke" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#E6C86E" />
+                        <stop offset="45%" stop-color="#D4AF37" />
+                        <stop offset="100%" stop-color="#9A7209" />
+                    </linearGradient>
+
+                    <linearGradient id="goldFill" x1="0%" y1="0%" x2="0%" y2="100%">
+                        <stop offset="0%" stop-color="#E6C86E" />
+                        <stop offset="50%" stop-color="#D4AF37" />
+                        <stop offset="100%" stop-color="#9A7209" />
+                    </linearGradient>
+                </defs>
+
+                <!-- Dış Dönen İnce Altın Halka -->
+                <g class="ring-cw">
+                    <circle cx="180" cy="180" r="154" fill="none" stroke="url(#goldStroke)" stroke-width="1" stroke-dasharray="4 10" opacity="0.6" />
+                    <circle cx="180" cy="180" r="144" fill="none" stroke="url(#goldStroke)" stroke-width="0.6" opacity="0.35" />
+                </g>
+
+                <!-- Orta Ters Dönen İnce Altın Halka -->
+                <g class="ring-ccw">
+                    <circle cx="180" cy="180" r="132" fill="none" stroke="url(#goldStroke)" stroke-width="1.2" stroke-dasharray="26 14 4 14" opacity="0.7" />
+                    <circle cx="180" cy="48" r="3" fill="#D4AF37" />
+                    <circle cx="180" cy="312" r="3" fill="#B8860B" />
+                    <circle cx="48" cy="180" r="2.5" fill="#D4AF37" />
+                    <circle cx="312" cy="180" r="2.5" fill="#E6C86E" />
+                </g>
+
+                <!-- Zarif Küre Kaidesi -->
+                <path d="M132 284 Q180 301 228 284 L236 298 Q180 316 124 298 Z" fill="url(#goldFill)" opacity="0.92" />
+
+                <!-- Beyaz-Altın Kristal Küre Gövdesi -->
+                <circle cx="180" cy="180" r="108" fill="url(#glassWhiteGold)" stroke="url(#goldStroke)" stroke-width="2.5" />
+                <circle cx="180" cy="180" r="101" fill="none" stroke="url(#goldStroke)" stroke-width="0.6" opacity="0.35" />
+
+                <!-- İNCE CAM PARLAMASI -->
+                <path d="M108 134 A84 84 0 0 1 175 84" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" opacity="0.9" />
+
+                <!-- KÜRE İÇİNDE SADECE 5 YILDIZ + 2027 (BAŞKA HİÇBİR ŞEY YOK) -->
+                <g transform="translate(180, 180)">
+                    <g fill="url(#goldFill)">
+                        <!-- Sol Dış -->
+                        <polygon points="0,-8 1.9,-2.5 7.6,-2.5 3,1.2 4.7,6.8 0,3.3 -4.7,6.8 -3,1.2 -7.6,-2.5 -1.9,-2.5" transform="translate(-44,-24) rotate(-18) scale(0.96)" />
+                        <!-- Sol İç -->
+                        <polygon points="0,-8 1.9,-2.5 7.6,-2.5 3,1.2 4.7,6.8 0,3.3 -4.7,6.8 -3,1.2 -7.6,-2.5 -1.9,-2.5" transform="translate(-23,-38) rotate(-9) scale(1.08)" />
+                        <!-- Tepe Merkez -->
+                        <polygon points="0,-8 1.9,-2.5 7.6,-2.5 3,1.2 4.7,6.8 0,3.3 -4.7,6.8 -3,1.2 -7.6,-2.5 -1.9,-2.5" transform="translate(0,-44) scale(1.26)" />
+                        <!-- Sağ İç -->
+                        <polygon points="0,-8 1.9,-2.5 7.6,-2.5 3,1.2 4.7,6.8 0,3.3 -4.7,6.8 -3,1.2 -7.6,-2.5 -1.9,-2.5" transform="translate(23,-38) rotate(9) scale(1.08)" />
+                        <!-- Sağ Dış -->
+                        <polygon points="0,-8 1.9,-2.5 7.6,-2.5 3,1.2 4.7,6.8 0,3.3 -4.7,6.8 -3,1.2 -7.6,-2.5 -1.9,-2.5" transform="translate(44,-24) rotate(18) scale(0.96)" />
+                    </g>
+                    <text y="22" text-anchor="middle" fill="url(#goldFill)" font-size="46" font-weight="800" font-family="Playfair Display, Georgia, serif" letter-spacing="3">2027</text>
+                </g>
+            </svg>
+        </div>
+
+        <div class="home-controls">
+            <div class="name-input-wrap" style="max-width: 400px;">
+                <label for="user-name" class="name-label">Kehanetin Kimin Adına Açılsın?</label>
+                <div class="inputs-row">
+                    <input id="user-name" type="text" class="name-input" placeholder="Adınızı yazın..." maxlength="32" autocomplete="name" />
+                    <select id="user-zodiac" class="zodiac-select" aria-label="Burcunuz (Opsiyonel)">
+                        <option value="">Burcunuz (Opsiyonel)</option>
+                        <option value="Koç">♈ Koç</option>
+                        <option value="Boğa">♉ Boğa</option>
+                        <option value="İkizler">♊ İkizler</option>
+                        <option value="Yengeç">♋ Yengeç</option>
+                        <option value="Aslan">♌ Aslan</option>
+                        <option value="Başak">♍ Başak</option>
+                        <option value="Terazi">♎ Terazi</option>
+                        <option value="Akrep">♏ Akrep</option>
+                        <option value="Yay">♐ Yay</option>
+                        <option value="Oğlak">♑ Oğlak</option>
+                        <option value="Kova">♒ Kova</option>
+                        <option value="Balık">♓ Balık</option>
+                    </select>
+                </div>
+            </div>
+            <p id="status-text" class="status-text">Adını yazıp küreye dokun veya butona bas.</p>
+            <button id="btn-open" class="btn-gold">
+                <span>✦</span>
+                <span id="btn-open-label">KEHANETİ AÇ</span>
+                <span>✦</span>
+            </button>
+        </div>
+    </main>
+
+    <!-- =====================================================================
+         2. EKRAN: AYRI VIP SERTİFİKA FAL KARTI EKRANI (SVG FİLİGREE SÜSLEMELİ)
+         ===================================================================== -->
+    <section id="screen-result" class="screen screen-hidden" aria-live="polite">
+        <article id="vip-card" class="result-card">
+            <div class="result-card-inner">
+                <!-- 4 Köşe İnce İşçilikli SVG Filigree -->
+                <svg class="corner-svg corner-tl" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M4 60V18C4 10.268 10.268 4 18 4H60" stroke="#D4AF37" stroke-width="2" />
+                    <path d="M10 54V22C10 15.373 15.373 10 22 10H54" stroke="#B8860B" stroke-width="1" opacity="0.65" />
+                    <path d="M4 18C12 18 18 12 18 4" stroke="#D4AF37" stroke-width="1.4" />
+                    <circle cx="14" cy="14" r="2.2" fill="#D4AF37" />
+                    <path d="M22 4L25 10L22 14L19 10L22 4Z" fill="#E6C86E" />
+                </svg>
+                <svg class="corner-svg corner-tr" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M4 60V18C4 10.268 10.268 4 18 4H60" stroke="#D4AF37" stroke-width="2" />
+                    <path d="M10 54V22C10 15.373 15.373 10 22 10H54" stroke="#B8860B" stroke-width="1" opacity="0.65" />
+                    <path d="M4 18C12 18 18 12 18 4" stroke="#D4AF37" stroke-width="1.4" />
+                    <circle cx="14" cy="14" r="2.2" fill="#D4AF37" />
+                    <path d="M22 4L25 10L22 14L19 10L22 4Z" fill="#E6C86E" />
+                </svg>
+                <svg class="corner-svg corner-bl" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M4 60V18C4 10.268 10.268 4 18 4H60" stroke="#D4AF37" stroke-width="2" />
+                    <path d="M10 54V22C10 15.373 15.373 10 22 10H54" stroke="#B8860B" stroke-width="1" opacity="0.65" />
+                    <path d="M4 18C12 18 18 12 18 4" stroke="#D4AF37" stroke-width="1.4" />
+                    <circle cx="14" cy="14" r="2.2" fill="#D4AF37" />
+                    <path d="M22 4L25 10L22 14L19 10L22 4Z" fill="#E6C86E" />
+                </svg>
+                <svg class="corner-svg corner-br" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M4 60V18C4 10.268 10.268 4 18 4H60" stroke="#D4AF37" stroke-width="2" />
+                    <path d="M10 54V22C10 15.373 15.373 10 22 10H54" stroke="#B8860B" stroke-width="1" opacity="0.65" />
+                    <path d="M4 18C12 18 18 12 18 4" stroke="#D4AF37" stroke-width="1.4" />
+                    <circle cx="14" cy="14" r="2.2" fill="#D4AF37" />
+                    <path d="M22 4L25 10L22 14L19 10L22 4Z" fill="#E6C86E" />
+                </svg>
+
+                <div class="card-meta-top">
+                    <span id="result-category" class="result-category">GALATASARAY ZAFERİ</span>
+                    <span id="result-number" class="result-number">KEHANET #01 / 40</span>
+                </div>
+
+                <!-- Üst 5 Yıldızlı SVG Ayraç -->
+                <svg class="star-divider-svg" viewBox="0 0 220 28" xmlns="http://www.w3.org/2000/svg">
+                    <line x1="0" y1="14" x2="54" y2="14" stroke="#D4AF37" stroke-width="1" opacity="0.6" />
+                    <line x1="166" y1="14" x2="220" y2="14" stroke="#D4AF37" stroke-width="1" opacity="0.6" />
+                    <g fill="#D4AF37">
+                        <polygon points="0,-6 1.5,-1.9 5.8,-1.9 2.3,0.9 3.6,5.2 0,2.5 -3.6,5.2 -2.3,0.9 -5.8,-1.9 -1.5,-1.9" transform="translate(72,14) scale(0.9)" />
+                        <polygon points="0,-6 1.5,-1.9 5.8,-1.9 2.3,0.9 3.6,5.2 0,2.5 -3.6,5.2 -2.3,0.9 -5.8,-1.9 -1.5,-1.9" transform="translate(91,14) scale(1.05)" />
+                        <polygon points="0,-6 1.5,-1.9 5.8,-1.9 2.3,0.9 3.6,5.2 0,2.5 -3.6,5.2 -2.3,0.9 -5.8,-1.9 -1.5,-1.9" transform="translate(110,14) scale(1.28)" />
+                        <polygon points="0,-6 1.5,-1.9 5.8,-1.9 2.3,0.9 3.6,5.2 0,2.5 -3.6,5.2 -2.3,0.9 -5.8,-1.9 -1.5,-1.9" transform="translate(129,14) scale(1.05)" />
+                        <polygon points="0,-6 1.5,-1.9 5.8,-1.9 2.3,0.9 3.6,5.2 0,2.5 -3.6,5.2 -2.3,0.9 -5.8,-1.9 -1.5,-1.9" transform="translate(148,14) scale(0.9)" />
+                    </g>
+                </svg>
+
+                <p id="result-personal-header" class="result-personal-header">Sevgili <span>Büyük Galatasaraylı</span> İçin 2027 Kehaneti</p>
+                <h2 id="result-title" class="result-title gold-foil">Şampiyonluk Müjdesi</h2>
+                <p id="result-text" class="result-text">Kehanet metni yükleniyor...</p>
+
+                <!-- 4 Bilgi Kutucuğu (Uğurlu Tarih, Uğurlu Sayı, Uğurlu Maç Günün, Totemin) -->
+                <div class="info-grid">
+                    <div class="info-box featured">
+                        <span class="info-label">Uğurlu Tarih</span>
+                        <span id="result-date" class="info-value">19 Mayıs 2027</span>
+                    </div>
+                    <div class="info-box">
+                        <span class="info-label">Uğurlu Sayı</span>
+                        <span id="result-num" class="info-value">90+4' / 26</span>
+                    </div>
+                    <div class="info-box">
+                        <span class="info-label">Uğurlu Maç Günün</span>
+                        <span id="result-day" class="info-value">Mayıs Pazar Akşamı</span>
+                    </div>
+                    <div class="info-box">
+                        <span class="info-label">Totemin</span>
+                        <span id="result-totem" class="info-value">Maça 10 dakika kala 5 yıldızlı formanı giy</span>
+                    </div>
+                </div>
+
+                <!-- 2027 Uğur / Enerji Yüzdeleri -->
+                <div class="energy-section" aria-label="2027 Uğur ve Enerji Yüzdeleri">
+                    <div class="energy-section-title">✦ 2027 Uğur & Enerji Endeksi ✦</div>
+                    <div class="energy-row">
+                        <div class="energy-meta">
+                            <span>Şampiyonluk Coşkusu</span>
+                            <span id="pct-champ" class="energy-pct">98%</span>
+                        </div>
+                        <div class="energy-track"><div id="bar-champ" class="energy-fill"></div></div>
+                    </div>
+                    <div class="energy-row">
+                        <div class="energy-meta">
+                            <span>Derbi Şansı</span>
+                            <span id="pct-derby" class="energy-pct">94%</span>
+                        </div>
+                        <div class="energy-track"><div id="bar-derby" class="energy-fill"></div></div>
+                    </div>
+                    <div class="energy-row">
+                        <div class="energy-meta">
+                            <span>Avrupa Ruhu</span>
+                            <span id="pct-europe" class="energy-pct">97%</span>
+                        </div>
+                        <div class="energy-track"><div id="bar-europe" class="energy-fill"></div></div>
+                    </div>
+                </div>
+
+                <!-- VIP Sertifika Doğrulama Kodu & Mini Mühür / Barkod SVG -->
+                <div class="cert-footer-verify">
+                    <div class="cert-code-block">
+                        <span class="cert-code-label">VIP Sertifika Doğrulama Kodu</span>
+                        <span id="result-cert-code" class="cert-code-val">GS-2027-001</span>
+                    </div>
+                    <svg class="cert-barcode-svg" viewBox="0 0 120 32" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                        <rect x="0" y="2" width="3" height="28" fill="#9A7014" />
+                        <rect x="6" y="2" width="1.5" height="28" fill="#C99A2E" />
+                        <rect x="11" y="2" width="4" height="28" fill="#9A7014" />
+                        <rect x="18" y="2" width="2" height="28" fill="#C99A2E" />
+                        <rect x="23" y="2" width="1.5" height="28" fill="#9A7014" />
+                        <rect x="28" y="2" width="3.5" height="28" fill="#9A7014" />
+                        <rect x="35" y="2" width="2" height="28" fill="#C99A2E" />
+                        <rect x="40" y="2" width="4.5" height="28" fill="#9A7014" />
+                        <rect x="48" y="2" width="1.5" height="28" fill="#C99A2E" />
+                        <rect x="53" y="2" width="3" height="28" fill="#9A7014" />
+                        <rect x="59" y="2" width="2" height="28" fill="#9A7014" />
+                        <rect x="64" y="2" width="4" height="28" fill="#C99A2E" />
+                        <rect x="71" y="2" width="1.5" height="28" fill="#9A7014" />
+                        <rect x="76" y="2" width="3.5" height="28" fill="#9A7014" />
+                        <rect x="83" y="2" width="2" height="28" fill="#C99A2E" />
+                        <rect x="88" y="2" width="4" height="28" fill="#9A7014" />
+                        <rect x="95" y="2" width="1.5" height="28" fill="#C99A2E" />
+                        <rect x="100" y="2" width="3" height="28" fill="#9A7014" />
+                        <rect x="106" y="2" width="2" height="28" fill="#9A7014" />
+                        <rect x="111" y="2" width="4" height="28" fill="#C99A2E" />
+                        <rect x="117" y="2" width="3" height="28" fill="#9A7014" />
+                    </svg>
+                </div>
+
+                <!-- Alt 5 Yıldızlı SVG Ayraç -->
+                <svg class="star-divider-svg" style="margin-bottom: 0; margin-top: 1.15rem;" viewBox="0 0 220 28" xmlns="http://www.w3.org/2000/svg">
+                    <line x1="0" y1="14" x2="72" y2="14" stroke="#C99A2E" stroke-width="1" opacity="0.55" />
+                    <line x1="148" y1="14" x2="220" y2="14" stroke="#C99A2E" stroke-width="1" opacity="0.55" />
+                    <text x="110" y="19" text-anchor="middle" fill="#9A7014" font-size="11" font-weight="700" font-family="Plus Jakarta Sans, sans-serif" letter-spacing="3">2027</text>
+                </svg>
+            </div>
+        </article>
+
+        <!-- Kaydet (JPG), Görsel Paylaş ve Yeni Fal Bak Butonları -->
+        <div class="result-actions">
+            <button id="btn-save-jpg" class="btn-gold">
+                <span>⬇</span>
+                <span>JPG Kaydet</span>
+            </button>
+            <button id="btn-share-img" class="btn-outline">
+                <span>📤</span>
+                <span>Görsel Paylaş</span>
+            </button>
+            <button id="btn-back" class="btn-outline">
+                <span>↺</span>
+                <span id="btn-back-label">Yeni Fal Bak</span>
+            </button>
+        </div>
+    </section>
+
+    <footer class="site-footer">
+        Sağlık, zarafet ve bol kupalı bir 2027 yılı dileriz.
+    </footer>
+
+    <script>
+        // =====================================================================
+        // 40 BENZERSİZ, UZUN GALATASARAY 2027 KEHANETİ (UĞURLU TARİH DAHİL)
+        // =====================================================================
+        const prophecies = [
+            { id: 1, category: "ŞAMPİYONLUK MÜJDESİ", title: "Gökyüzüne Yükselen Sarı-Kırmızı Konfetiler", text: "2027'nin ılık bir Mayıs akşamında, RAMS Park'ta gökyüzüne yükselen şampiyonluk konfetilerinin tam altında olacaksın. Aylardır sabırla beklediğin büyük Galatasaray zaferini gözyaşları ve gurur dolu alkışlarla kutlarken, kendi hayatındaki en büyük hedefin de aynı akşam taçlandığını hissedeceksin. Bu yıl zaferin ve asaletin adı seninle anılacak.", luckyDate: "18 Mayıs 2027", luckyNum: "90+4' / 26", luckyDay: "Mayıs Pazar Akşamı", totem: "Maç günü altın detaylı bir aksesuar tak." },
+            { id: 2, category: "GALATASARAY ZAFERİ", title: "Unutulmaz Bir Galatasaray Zaferini Kutlayacaksın", text: "2027'de hafızalardan yıllarca silinmeyecek, tarihe altın harflerle yazılacak unutulmaz bir Galatasaray zaferini kutlayacaksın. Maçın bitiş düdüğüyle birlikte yaşadığın o tarifsiz sevinç, tüm yıl boyunca karşılaştığın her zorluğu geride bırakacak yüksek bir enerjiye dönüşecek. Sokaklar sarı-kırmızı marşlarla inlerken en ön safta sen olacaksın.", luckyDate: "24 Nisan 2027", luckyNum: "19:05", luckyDay: "Cumartesi Akşamı", totem: "Formanın iç cebinde küçük bir şans notu taşı." },
+            { id: 3, category: "DERBİ DESTANI", title: "90+4'te Gelen Derbi Golüyle Zafer Çığlığı", text: "Nefeslerin tutulduğu, nabızların tavan yaptığı o büyük derbi akşamında 90+4'te gelen efsane golle tüm mahalleyi inleten bir zafer çığlığı atacaksın. Tıpkı o son saniye mucizesi gibi, 2027'de 'Artık bitti' sandığın bir işin de son dakikada kusursuz bir şekilde lehine döndüğüne tanıklık edeceksin.", luckyDate: "14 Mart 2027", luckyNum: "90+4'", luckyDay: "Derbi Haftası Pazar", totem: "Derbi öncesi ilk yarıyı her zamanki koltuğunda izle." },
+            { id: 4, category: "AVRUPA GECESİ", title: "Avrupa'da Dev Galibiyet ve Sarı-Kırmızı Bayrak", text: "Şampiyonlar Ligi müziğinin tüyleri diken diken ettiği o büyülü Avrupa gecesinde, dev bir galibiyetin ardından sarı-kırmızı bayrağını gururla dalgalandıracaksın. 2027'de senin hayatına da sınırları aşan bir başarı, yurt dışı bağlantılı yeni bir kapı veya ufkunu büyütecek unutulmaz bir yolculuk damga vuracak.", luckyDate: "17 Mayıs 2027", luckyNum: "17 / 2000", luckyDay: "Salı & Çarşamba Gecesi", totem: "Avrupa maçı günü mutlaka kırmızı bir detay kullan." },
+            { id: 5, category: "TRİBÜN RUHU", title: "Kupa Töreninde Sevdiklerinle Yan Yana", text: "2027'deki büyük kupa töreninde en sevdiğin insanlarla omuz omuza, gözlerinizde parlayan aynı mutlulukla marşlar söyleyeceksin. Galatasaray'ın sahadaki birliği bu yıl senin dostluklarına ve aile bağlarına da yansıyacak; zor zamanlarında sırtını yaslayabileceğin gerçek dostlarınla unutulmaz anılar biriktireceksin.", luckyDate: "29 Mayıs 2027", luckyNum: "52.600", luckyDay: "Kupa Töreni Gecesi", totem: "Önemli maçları sevdiklerinle aynı sofrada izle." },
+            { id: 6, category: "GALATASARAY ZAFERİ", title: "Deplasman Dönüşü Konvoyda Zafer Kutlaması", text: "Yollar sarı-kırmızı korna sesleri ve meşalelerle aydınlanırken, deplasman dönüşü o coşkulu konvoyda zaferi kutlayacaksın. 2027 senin için hareketin, spontane planların ve yüzü sürekli güldüren beklenmedik galibiyetlerin yılı olacak. Yola çıkmaktan çekinme; en güzel ödüller yolun sonunda seni bekliyor.", luckyDate: "11 Nisan 2027", luckyNum: "34", luckyDay: "Pazar Gece Yarısı", totem: "Yolculuğa çıkmadan önce en sevdiğin marşı aç." },
+            { id: 7, category: "DERBİ DESTANI", title: "Sessiz ve Asil Deplasman Galibiyeti", text: "2027'de deplasmanda alınan tarihi ve kusursuz bir derbi galibiyeti seni mest edecek. Tıpkı sahada gürültü yapmadan sadece kalitesiyle kazanan Aslanlar gibi, sen de hayatındaki rekabetlerde sakinliğin ve stratejik zekanla herkesi şaşırtan bir üstünlük kuracaksın.", luckyDate: "7 Şubat 2027", luckyNum: "3 - 0", luckyDay: "Pazar 19:00", totem: "Kritik kararlarını açıklamadan önce gizli tut." },
+            { id: 8, category: "ŞAMPİYONLUK MÜJDESİ", title: "Müze Değerinde Çifte Kupa Sevinci", text: "Bu yıl sadece lig değil, kupa heyecanıyla da kalbin iki kat hızlı atacak. Çifte kupa sevincinin yaşandığı o görkemli sezonda, kendi hayatında da hem kariyerinde hem de özel yaşamında aynı anda zirveye çıktığın benzersiz bir denge ve bereket dönemine giriyorsun.", luckyDate: "2 Haziran 2027", luckyNum: "2", luckyDay: "Mayıs & Haziran", totem: "Çalışma masana altın renkli küçük bir obje koy." },
+            { id: 9, category: "AVRUPA GECESİ", title: "Stadyum Işıkları Altında Tarihi Geri Dönüş", text: "2027'nin unutulmaz bir Avrupa akşamında, geriden gelip muhteşem bir geri dönüşle kazanılan maçta sevinçten havalara uçacaksın. Kişisel hayatında da seni yıprattığını düşündüğün eski bir konunun çok daha güçlü ve parlak bir biçimde lehine çözüldüğüne şahit olacaksın.", luckyDate: "16 Eylül 2027", luckyNum: "75'", luckyDay: "Perşembe Gecesi", totem: "Geriye düştüğünü hissettiğin an derin bir nefes al." },
+            { id: 10, category: "TRİBÜN RUHU", title: "Üçlü Çektirilen Unutulmaz Gece", text: "Binlerce kişinin sustuğu ve tek bir işaretle gökyüzünü inlettiği o büyülü üçlü anı 2027'de senin sosyal hayatına ilham verecek. Katılacağın davetlerde, iş ortamında ya da arkadaş grubunda liderliğin ve pozitif enerjinle tüm dikkatleri üzerine çekeceksin.", luckyDate: "22 Ekim 2027", luckyNum: "3", luckyDay: "Cuma Akşamı", totem: "Buluşmalara giderken bordo tonlarında şık bir detay seç." },
+            { id: 11, category: "GALATASARAY ZAFERİ", title: "Süper Kupa ile Başlayan Altın Sezon", text: "Yeni yılın ilk büyük heyecanlarından biri olan Süper Kupa zaferiyle tüm sezonun morali zirveye çıkacak. Bu erken gelen kutlama gibi, 2027'nin daha ilk aylarında eline geçecek güzel bir haber bütün yılının motivasyonunu garanti altına alacak.", luckyDate: "10 Ocak 2027", luckyNum: "1", luckyDay: "Ocak İlk Hafta", totem: "Dileğini bir kağıda yazıp cüzdanında sakla." },
+            { id: 12, category: "DERBİ DESTANI", title: "Doksana Giden Efsane Frikik", text: "2027'de barajın üstünden süzülüp tam doksandan ağlarla buluşan o inanılmaz frikik golüyle koltuktan fırlayacaksın. Uzun süredir cesaret edemediğin bir hayalin için bu yıl topun başına geçme vakti; ilk adımını attığın anda sonucun ne kadar kusursuz olduğunu göreceksin.", luckyDate: "20 Mart 2027", luckyNum: "23", luckyDay: "Cumartesi 20:00", totem: "Yeni bir işe başlamadan saat 19:05'te niyet et." },
+            { id: 13, category: "ŞAMPİYONLUK MÜJDESİ", title: "Rekorlarla Gelen Altın Seri", text: "Üst üste gelen galibiyetlerle kırılan rekorlara tanıklık edeceğin 2027'de, senin hayatında da arka arkaya açılan şans kapıları adeta bir galibiyet serisi yaratacak. Bir müjdeyi diğeri takip ederken, emeğinin karşılığını fazlasıyla alacağın bir yıl seni bekliyor.", luckyDate: "1 Mayıs 2027", luckyNum: "14", luckyDay: "Her Ayın 1'i", totem: "Her yeni ayın ilk sabahı pencereyi açıp temiz hava al." },
+            { id: 14, category: "AVRUPA GECESİ", title: "Altın Kasa Bereketi ve Prestij", text: "Avrupa'daki büyük başarıların getirdiği prestij ve bereket gibi, 2027 finansal açıdan senin en güçlü yıllarından biri olacak. Akıllı kararların, beklenmedik bir gelir artışı veya kazançlı bir yatırım sayesinde bütçen tıpkı şampiyon bir kulübün kasası gibi sağlamlaşacak.", luckyDate: "19 Ağustos 2027", luckyNum: "100 / 19", luckyDay: "Ayın 19'u", totem: "Cüzdanında parlak altın renkli bir hatıra parası taşı." },
+            { id: 15, category: "TRİBÜN RUHU", title: "RAMS Park'ta Yıldız Transfer Coşkusu", text: "Havalimanlarında ve stadyumda binlerin karşıladığı o dünya yıldızı transferi gibi, 2027'de senin hayatına da herkesin hayran kalacağı çok özel bir insan veya büyük bir aşk girecek. Aynı frekansta buluştuğun bu ruhla mutluluk skorun hep galibiyetten yana yazacak.", luckyDate: "14 Şubat 2027", luckyNum: "10", luckyDay: "Şubat & Ağustos", totem: "Evinde taze kırmızı güller veya sarı mumlar bulundur." },
+            { id: 16, category: "GALATASARAY ZAFERİ", title: "Kalede Devleşen Güven ve Huzur", text: "En kritik dakikada penaltı kurtaran efsane bir kaleci gibi, 2027'de içsel huzurun ve sağduyun seni tüm olumsuz enerjilerden koruyacak. Gereksiz stresler ve yorucu insanlar kapının dışında kalırken, sağlığın ve enerjin yıl boyu dimdik ayakta olacak.", luckyDate: "3 Mart 2027", luckyNum: "1", luckyDay: "Çarşamba Akşamı", totem: "Haftada bir akşam tüm bildirimleri kapatıp dinlen." },
+            { id: 17, category: "DERBİ DESTANI", title: "Tarihi Skorla Kapanan Derbi Gecesi", text: "Uzun yıllar dilden dile dolaşacak, sosyal medyada milyonlarca kez paylaşılacak tarihi bir derbi skoruna 2027'de canlı şahit olacaksın. O akşamın neşesi ve gururu, kariyerinde uzun süredir beklediğin bir onayın habercisi olacak.", luckyDate: "28 Kasım 2027", luckyNum: "4 - 1", luckyDay: "Pazar Akşamı", totem: "Maç saatinde sarı-kırmızı bir bileklik tak." },
+            { id: 18, category: "ŞAMPİYONLUK MÜJDESİ", title: "Altın Yıldızların Hizalandığı Mayıs", text: "Küre, 2027 Mayıs ayında yıldızların Galatasaray ve senin için kusursuz biçimde hizalandığını gösteriyor. Hem tribünde hem kendi hayatında 'İyi ki inanmışım, iyi ki beklemişim' diyeceğin o büyük kutlama günü artık çok yakın.", luckyDate: "25 Mayıs 2027", luckyNum: "5", luckyDay: "Mayıs'ın Son Haftası", totem: "Yılın en önemli hedefini notlarına yıldızlayarak yaz." },
+            { id: 19, category: "AVRUPA GECESİ", title: "Deplasman Tribününde Ölümsüz Hatıra", text: "2027'de yabancı bir şehirde, ya da bambaşka bir ortamda sarı-kırmızı renklerle karşılaşmanın vereceği o tatlı sürprizi yaşayacaksın. Yeni şehirler, farklı kültürler ve ilham verici sohbetlerle dolu bir yıl senin ufkunu genişletecek.", luckyDate: "12 Ekim 2027", luckyNum: "12", luckyDay: "Ekim & Kasım", totem: "Seyahat çantanda küçük bir şans objesi taşı." },
+            { id: 20, category: "TRİBÜN RUHU", title: "Aslanın Tahtında Liderlik Yılı", text: "Bulunduğun ortamlarda fikirlerinle yön veren, kriz anlarında soğukkanlılığıyla güven aşılayan o asil lider ruh 2027'de tamamen parlıyor. Sana duyulan güven artacak ve uzun süredir hak ettiğin o prestijli sorumluluk sana emanet edilecek.", luckyDate: "6 Eylül 2027", luckyNum: "4", luckyDay: "Pazartesi Sabahı", totem: "Önemli toplantılarda kol saatini sol bileğinde taşı." },
+            { id: 21, category: "GALATASARAY ZAFERİ", title: "Buz Gibi Havada Sıcacık Galibiyet", text: "Kışın en soğuk akşamında bile atkını sıkıca sarıp izlediğin o maçta gelen galibiyet, içini ısıtan muhteşem bir enerji verecek. 2027'nin kış aylarında beklediğin sıcak bir haber, yüzünde kocaman bir gülümseme yaratacak.", luckyDate: "19 Ocak 2027", luckyNum: "19", luckyDay: "Ocak & Aralık", totem: "Maç gecelerinde sıcak bir içecek hazırlayıp keyifle izle." },
+            { id: 22, category: "DERBİ DESTANI", title: "Orta Sahadan Gelen Yılın Golü", text: "Kimsenin beklemediği bir anda, uzaklardan gelen muhteşem bir vuruşla tribünleri ayağa kaldıran o yılın golü 2027'de senin de ilham kaynağın olacak. Hiç ummadığın bir kaynaktan gelen yaratıcı bir fikir seni rakiplerinin çok önüne taşıyacak.", luckyDate: "13 Nisan 2027", luckyNum: "8", luckyDay: "Salı Öğleden Sonra", totem: "Aklına gelen ilk parlak fikri ertelemeden kağıda dök." },
+            { id: 23, category: "ŞAMPİYONLUK MÜJDESİ", title: "Şampiyonluk Huzurunda Yeni Başlangıçlar", text: "2027'de Galatasaray'ın şampiyonluk coşkusu senin evine ve yaşam alanına da bereket getirecek. Taşınma, yenileme ya da kendine ait çok daha huzurlu ve şık bir köşe oluşturma hayalin bu yıl gerçeğe dönüşüyor.", luckyDate: "30 Nisan 2027", luckyNum: "30", luckyDay: "Nisan Ayı", totem: "Evine yeni yılda sarı-altın tonlarında zarif bir obje al." },
+            { id: 24, category: "AVRUPA GECESİ", title: "Işıltılı Avrupa Gecesinde VIP Deneyim", text: "Çoğu kişinin hayalini kurduğu çok özel bir davete, konsere ya da VIP maç deneyimine 2027'de şaşırtıcı bir kolaylıkla katılacaksın. En ön sıradaki koltuk senin adına ayrılmış durumda; önüne gelen bu zarif fırsatı tereddütsüz kabul et.", luckyDate: "5 Mayıs 2027", luckyNum: "1", luckyDay: "Çarşamba 22:00", totem: "Özel günler için dolabında şık bir hazır kombin bulundur." },
+            { id: 25, category: "TRİBÜN RUHU", title: "Kardeşlik ve Efsane Takım Ruhu", text: "2027'de eski bir dostunla yeniden buluşup geçmişteki o güzel maç anılarını kahkahalarla yad edeceksin. Kuracağın samimi bir iş birliği veya takım çalışması, tek başına yapabileceğinin çok üzerinde bir başarı getirecek.", luckyDate: "11 Kasım 2027", luckyNum: "11", luckyDay: "Perşembe Akşamı", totem: "Uzun zamandır konuşmadığın bir dostuna selam gönder." },
+            { id: 26, category: "GALATASARAY ZAFERİ", title: "Sarı-Kırmızı Yonca Şansı", text: "Küre, 2027'de tesadüflerin bile Galatasaray ve senin lehine çalışacağı nadir bir şans döngüsünü işaret ediyor. Doğru zamanda doğru yerde olmanın getireceği sürprizler ve beklenmedik hediyeler yüzünü sık sık güldürecek.", luckyDate: "26 Haziran 2027", luckyNum: "6 / 26", luckyDay: "Ayın 6'sı ve 26'sı", totem: "Yanında uğurlu saydığın küçük bir anahtarlık taşı." },
+            { id: 27, category: "DERBİ DESTANI", title: "Kusursuz Savunma ve Zarif Kalkan", text: "Derbilerde rakibe geçit vermeyen o kusursuz savunma hattı gibi, 2027'de senin de enerjini ve huzurunu koruyan görünmez bir kalkanın olacak. Yanlış yatırımlardan ve gereksiz tartışmalardan ustalıkla sıyrılacaksın.", luckyDate: "9 Eylül 2027", luckyNum: "42", luckyDay: "Eylül Başı", totem: "İçine sinmeyen her teklife zarifçe 'Hayır' de." },
+            { id: 28, category: "ŞAMPİYONLUK MÜJDESİ", title: "Altın Krampon Zarafetiyle Zirve", text: "Yaratıcılığın, estetik zevkin ve kendine has duruşun 2027'de tüm gözleri üzerine çekecek. Tıpkı sahada sanat icra eden bir yıldız gibi, yaptığın her işe kendi imzanı atacak ve bol bol takdir toplayacaksın.", luckyDate: "25 Eylül 2027", luckyNum: "25", luckyDay: "Eylül Ayı", totem: "Giyiminde sade ama iddialı tek bir altın parça seç." },
+            { id: 29, category: "AVRUPA GECESİ", title: "Şimşek Hızında Kontratak Fırsatı", text: "Her şeyin durgunlaştığını düşündüğün tam o anda, şimşek hızında gelişen bir kontratak gibi yepyeni bir fırsat karşına çıkacak. Hızlı karar alma yeteneğin ve güçlü sezgilerin sayesinde 2027'de büyük bir zafer elde edeceksin.", luckyDate: "16 Temmuz 2027", luckyNum: "11", luckyDay: "Cuma Öğleden Sonra", totem: "Kararsız kaldığında ilk 3 saniyedeki hissine güven." },
+            { id: 30, category: "TRİBÜN RUHU", title: "Kalpten Kalbe Yazılan Marşlar", text: "Aşk hayatında ya da mevcut ilişkinde iletişimin en saf, en tutkulu ve en anlayışlı haline ulaşacaksın. Küçük kırgınlıklar tamamen silinecek; yerini derin bir güvene ve birlikte söylenecek mutlu şarkılara bırakacak.", luckyDate: "21 Mart 2027", luckyNum: "14", luckyDay: "Pazar Akşamı", totem: "Sevdiğin kişiye bu hafta kısa ama içten bir not bırak." },
+            { id: 31, category: "GALATASARAY ZAFERİ", title: "Bayram Havasında Bir Sezon", text: "Ruhunun hafiflemiş, kaygılarının dağılmış ve yüzünün sürekli güldüğü nadir bir yıl geliyor. 2027'de hem Galatasaray galibiyetleri hem de kendi küçük mutlulukların sana yıl boyu süren bir bayram coşkusu yaşatacak.", luckyDate: "21 Haziran 2027", luckyNum: "21", luckyDay: "Her Gün!", totem: "Sabah aynaya baktığında kendine gülümseyerek başla." },
+            { id: 32, category: "DERBİ DESTANI", title: "Yüksek Gerilimde Çelik İrade", text: "2027'de heyecanı yüksek bir sınav, iş görüşmesi veya kritik bir toplantıyı tüm baskıya rağmen ustalıkla yönetip zafere çevireceksin. En gergin anlarda bile soğukkanlılığın seni zirveye taşıyacak.", luckyDate: "8 Aralık 2027", luckyNum: "88", luckyDay: "Çarşamba", totem: "Heyecanlandığında derin bir nefes alıp 4 saniye bekle." },
+            { id: 33, category: "ŞAMPİYONLUK MÜJDESİ", title: "Asist Kralının Cömert Bereketi", text: "Başkalarına verdiğin destek, paylaştığın bilgi ve yaptığın zarif iyilikler 2027'de sana katlanarak geri dönüyor. Birinin hayatında açtığın güzel bir kapı, senin için hiç beklemediğin bir anda dev bir şansa dönüşecek.", luckyDate: "16 Nisan 2027", luckyNum: "16", luckyDay: "Cuma", totem: "Bugün tanımadığın birine küçük bir nezaket göster." },
+            { id: 34, category: "AVRUPA GECESİ", title: "Belgesel Tadında Bir 2027", text: "Öyle renkli, sürprizli ve başarı dolu bir 2027 yaşayacaksın ki, yıllar sonra anlattığında herkes 'Bu gerçekten film gibiymiş!' diyecek. Spontane planlara ve karşına çıkacak güzel maceralara kalbini açık tut.", luckyDate: "19 Haziran 2027", luckyNum: "19:05", luckyDay: "Cumartesi", totem: "Haftada bir gün farklı bir yoldan yürüyüp keşfet." },
+            { id: 35, category: "TRİBÜN RUHU", title: "Demir Gibi Kondisyon ve Enerji", text: "90 dakika boyunca hiç durmadan mücadele eden bir sporcu gibi, 2027'de yüksek bir enerji, berrak bir zihin ve dinç bir görünüm seninle olacak. Kendine ve sağlığına yaptığın her yatırım misliyle geri dönecek.", luckyDate: "4 Ekim 2027", luckyNum: "90", luckyDay: "Pazartesi & Perşembe", totem: "Her sabah güne bir bardak ılık suyla başla." },
+            { id: 36, category: "GALATASARAY ZAFERİ", title: "Müjdeli Mühürlü Haber", text: "Beklediğin resmi bir onay, vize, eğitim sonucu ya da kariyerini değiştirecek önemli bir mesaj 2027'de yüzünde büyük bir gülümsemeyle karşılanacak. Sonuç hayal ettiğinden bile daha güzel ve şık gelecek.", luckyDate: "15 Temmuz 2027", luckyNum: "15", luckyDay: "Perşembe Sabahı", totem: "Önemli haberler için telefonunun sesini açık tut." },
+            { id: 37, category: "DERBİ DESTANI", title: "Sürpriz Hediye ve Jest Yağmuru", text: "2027, sevildiğini ve değer verildiğini iliklerine kadar hissedeceğin bir yıl olacak. Beklemediğin bir anda alacağın anlamlı bir hediye veya ince düşünülmüş bir sürpriz kalbini fethedecek.", luckyDate: "20 Kasım 2027", luckyNum: "20", luckyDay: "Doğum Günün", totem: "Sana hediye edilen ilk altın objeyi baş köşeye koy." },
+            { id: 38, category: "ŞAMPİYONLUK MÜJDESİ", title: "Altın Çizgili Gelecek Planı", text: "Eğitim, kişisel gelişim veya uzmanlık alanında atacağın bir adım 2027'de hayatının gidişatını kökten güzelleştirecek. Tanışacağın bilge bir mentor, önündeki beş yılın temelini altın çizgilerle atmanı sağlayacak.", luckyDate: "9 Mart 2027", luckyNum: "9", luckyDay: "Salı Sabahı", totem: "Bu ay seni geliştirecek yeni bir kitaba başla." },
+            { id: 39, category: "AVRUPA GECESİ", title: "Mucizeler Kulübünün Yeni Üyesi", text: "Mantığın 'zor' dediği yerde kalbinin ve inancının 'olacak' dediği şeye şahitlik edeceğin bir 2027 seni bekliyor. Küçük bir tesadüf dev bir kapıyı aralayacak ve tüm yıl boyunca 'Ben gerçekten çok şanslıyım' diyeceksin.", luckyDate: "27 Aralık 2027", luckyNum: "77", luckyDay: "Her Ayın 27'si", totem: "Her gece uyumadan o gün şükrettiğin 3 şeyi düşün." },
+            { id: 40, category: "TRİBÜN RUHU", title: "40. Mühür: Efsaneler Finali", text: "40 benzersiz kehanetin en görkemli enerjisi sana ulaştı! 2027, hayatının dönüm noktası olarak altın varakla tarihe geçecek. Sağlıkta güç, aşkta asalet, kariyerde zirve, kazançta bereket ve Mayıs ayında bol kupalı bir Galatasaray şampiyonluğu tüm ihtişamıyla seninle olsun!", luckyDate: "31 Aralık 2027", luckyNum: "40 / 1905", luckyDay: "Tüm 2027 Yılı", totem: "Bu kehaneti kaydedip yıl sonunda tekrar oku." }
+        ];
+
+        // =====================================================================
+        // DURUM VE EKRAN YÖNETİMİ
+        // =====================================================================
+        let deck = prophecies.map((_, i) => i);
+        let currentProphecy = null;
+        let currentUserName = 'Büyük Galatasaraylı';
+        let currentZodiac = '';
+        let currentEnergies = { champ: 98, derby: 94, europe: 97 };
+        let currentCertCode = 'GS-2027-001';
+        let isBusy = false;
+
+        const screenHome = document.getElementById('screen-home');
+        const screenResult = document.getElementById('screen-result');
+        const orbStage = document.getElementById('orb-stage');
+        const userNameInput = document.getElementById('user-name');
+        const userZodiacSelect = document.getElementById('user-zodiac');
+        const statusText = document.getElementById('status-text');
+        const homeRemaining = document.getElementById('home-remaining');
+        const btnOpen = document.getElementById('btn-open');
+        const btnOpenLabel = document.getElementById('btn-open-label');
+        const btnBack = document.getElementById('btn-back');
+        const btnBackLabel = document.getElementById('btn-back-label');
+        const btnSaveJpg = document.getElementById('btn-save-jpg');
+        const btnShareImg = document.getElementById('btn-share-img');
+        const toastEl = document.getElementById('toast');
+        const toastMsg = document.getElementById('toast-msg');
+
+        const chargeLines = [
+            "5 yıldızlı altın enerji toplanıyor...",
+            "2027 takvimi senin için hizalanıyor...",
+            "Kişisel kehanetin açılıyor..."
+        ];
+
+        function getFormattedName() {
+            const raw = userNameInput.value.trim();
+            return raw ? raw.replace(/\s+/g, ' ') : 'Büyük Galatasaraylı';
+        }
+
+        function buildPersonalizedText(p, name) {
+            return `Sevgili ${name}, 5 yıldızlı gökyüzünün 2027 yılı için senin adına fısıldadığı kehanet çok açık: ${p.text}`;
+        }
+
+        function updateCounters() {
+            homeRemaining.textContent = deck.length;
+            if (deck.length === 0) {
+                btnOpenLabel.textContent = "DESTEYİ YENİLE";
+                btnBackLabel.textContent = "DESTEYİ YENİLE";
+            } else {
+                btnOpenLabel.textContent = "KEHANETİ AÇ";
+                btnBackLabel.textContent = "Yeni Fal Bak";
+            }
+        }
+
+        function resetDeck() {
+            deck = prophecies.map((_, i) => i);
+            updateCounters();
+            statusText.textContent = "Deste yenilendi. 40 benzersiz kehanet tekrar hazır!";
+            showToast("40 kehanetin tamamı yenilendi.");
+            if (!screenResult.classList.contains('screen-hidden')) {
+                goToHome();
+            }
+        }
+
+        function pickRandomProphecy() {
+            const idx = Math.floor(Math.random() * deck.length);
+            const propIdx = deck.splice(idx, 1)[0];
+            return prophecies[propIdx];
+        }
+
+        function computeEnergies(id) {
+            return {
+                champ: 92 + ((id * 7) % 9),   // 92% - 100%
+                derby: 88 + ((id * 5) % 13),  // 88% - 100%
+                europe: 90 + ((id * 3) % 11)  // 90% - 100%
+            };
+        }
+
+        function fillResultScreen(p, name, zodiac) {
+            document.getElementById('result-category').textContent = p.category;
+            document.getElementById('result-number').textContent = `KEHANET #${String(p.id).padStart(2, '0')} / 40`;
+
+            const ph = document.getElementById('result-personal-header');
+            ph.innerHTML = `Sevgili <span></span>` + (zodiac ? ` <em class="zodiac-pill"></em>` : '') + ` İçin 2027 Kehaneti`;
+            ph.querySelector('span').textContent = name;
+            if (zodiac) {
+                ph.querySelector('.zodiac-pill').textContent = `${zodiac} Burcu`;
+            }
+
+            document.getElementById('result-title').textContent = p.title;
+            document.getElementById('result-text').textContent = `“${buildPersonalizedText(p, name)}”`;
+            document.getElementById('result-date').textContent = p.luckyDate;
+            document.getElementById('result-num').textContent = p.luckyNum;
+            document.getElementById('result-day').textContent = p.luckyDay;
+            document.getElementById('result-totem').textContent = p.totem;
+
+            currentCertCode = `GS-2027-${String(p.id).padStart(3, '0')}`;
+            document.getElementById('result-cert-code').textContent = currentCertCode;
+
+            currentEnergies = computeEnergies(p.id);
+            document.getElementById('pct-champ').textContent = `${currentEnergies.champ}%`;
+            document.getElementById('pct-derby').textContent = `${currentEnergies.derby}%`;
+            document.getElementById('pct-europe').textContent = `${currentEnergies.europe}%`;
+
+            // İlerleme çubuklarını sıfırlayıp animasyonla doldur
+            const bChamp = document.getElementById('bar-champ');
+            const bDerby = document.getElementById('bar-derby');
+            const bEurope = document.getElementById('bar-europe');
+            bChamp.style.width = '0%';
+            bDerby.style.width = '0%';
+            bEurope.style.width = '0%';
+            setTimeout(() => {
+                bChamp.style.width = `${currentEnergies.champ}%`;
+                bDerby.style.width = `${currentEnergies.derby}%`;
+                bEurope.style.width = `${currentEnergies.europe}%`;
+            }, 180);
+        }
+
+        function openFromOrb() {
+            if (isBusy) return;
+            if (deck.length === 0) {
+                resetDeck();
+                return;
+            }
+            currentUserName = getFormattedName();
+            currentZodiac = userZodiacSelect ? userZodiacSelect.value : '';
+            isBusy = true;
+            btnOpen.disabled = true;
+            orbStage.classList.add('orb-spinning');
+
+            let step = 0;
+            statusText.textContent = chargeLines[0];
+            const timer = setInterval(() => {
+                step = (step + 1) % chargeLines.length;
+                statusText.textContent = chargeLines[step];
+            }, 520);
+
+            setTimeout(() => {
+                clearInterval(timer);
+                currentProphecy = pickRandomProphecy();
+                fillResultScreen(currentProphecy, currentUserName, currentZodiac);
+                updateCounters();
+
+                screenHome.classList.add('screen-fade-out');
+                setTimeout(() => {
+                    screenHome.classList.add('screen-hidden');
+                    screenHome.classList.remove('screen-fade-out');
+                    orbStage.classList.remove('orb-spinning');
+                    statusText.textContent = "Adını yazıp küreye dokun veya butona bas.";
+                    btnOpen.disabled = false;
+
+                    screenResult.classList.remove('screen-hidden');
+                    screenResult.classList.remove('screen-enter');
+                    void screenResult.offsetWidth;
+                    screenResult.classList.add('screen-enter');
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+
+                    fireConfetti(115);
+                    isBusy = false;
+                }, 320);
+            }, 1600);
+        }
+
+        function goToHome() {
+            if (isBusy) return;
+            if (deck.length === 0) {
+                resetDeck();
+                return;
+            }
+            isBusy = true;
+            screenResult.classList.add('screen-fade-out');
+            setTimeout(() => {
+                screenResult.classList.add('screen-hidden');
+                screenResult.classList.remove('screen-fade-out');
+
+                screenHome.classList.remove('screen-hidden');
+                screenHome.classList.remove('screen-enter');
+                void screenHome.offsetWidth;
+                screenHome.classList.add('screen-enter');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+                isBusy = false;
+            }, 300);
+        }
+
+        // =====================================================================
+        // CANVAS İLE YÜKSEK ÇÖZÜNÜRLÜKLÜ JPG OLUŞTURMA (1080 x 1350)
+        // Harici CDN bağımlılığı yok, %100 güvenilir JPG çıktı
+        // =====================================================================
+        function drawStar(ctx, cx, cy, outerR, innerR, color) {
+            ctx.save();
+            ctx.beginPath();
+            for (let i = 0; i < 10; i++) {
+                const angle = (Math.PI / 5) * i - Math.PI / 2;
+                const r = i % 2 === 0 ? outerR : innerR;
+                const x = cx + Math.cos(angle) * r;
+                const y = cy + Math.sin(angle) * r;
+                if (i === 0) ctx.moveTo(x, y);
+                else ctx.lineTo(x, y);
+            }
+            ctx.closePath();
+            ctx.fillStyle = color;
+            ctx.fill();
+            ctx.restore();
+        }
+
+        function wrapText(ctx, text, x, y, maxWidth, lineHeight) {
+            const words = text.split(' ');
+            let line = '';
+            const lines = [];
+            for (let n = 0; n < words.length; n++) {
+                const testLine = line + words[n] + ' ';
+                if (ctx.measureText(testLine).width > maxWidth && n > 0) {
+                    lines.push(line.trim());
+                    line = words[n] + ' ';
+                } else {
+                    line = testLine;
+                }
+            }
+            if (line.trim()) lines.push(line.trim());
+            for (let i = 0; i < lines.length; i++) {
+                ctx.fillText(lines[i], x, y + i * lineHeight);
+            }
+            return y + lines.length * lineHeight;
+        }
+
+        async function generateCardJpgBlob() {
+            if (!currentProphecy) return null;
+            if (document.fonts && document.fonts.ready) {
+                try { await document.fonts.ready; } catch (e) {}
+            }
+
+            const W = 1080;
+            const H = 1350;
+            const c = document.createElement('canvas');
+            c.width = W;
+            c.height = H;
+            const ctx = c.getContext('2d');
+
+            // Arka plan: Beyaz - Fildişi VIP gradient
+            const bgGrad = ctx.createLinearGradient(0, 0, 0, H);
+            // Kişiselleştirilmiş İsim (+ Burç)
+            ctx.fillStyle = '#524A3E';
+            ctx.font = '600 24px "Plus Jakarta Sans", Arial, sans-serif';
+            const headerNameLine = currentZodiac
+                ? `SEVGİLİ ${currentUserName.toLocaleUpperCase('tr-TR')} (${currentZodiac.toLocaleUpperCase('tr-TR')} BURCU) İÇİN`
+                : `SEVGİLİ ${currentUserName.toLocaleUpperCase('tr-TR')} İÇİN`;
+            ctx.fillText(headerNameLine, W / 2, 412);
+
+            // Kehanet Başlığı
+            ctx.fillStyle = '#9A7014';
+            ctx.font = '700 38px "Playfair Display", Georgia, serif';
+            const afterTitleY = wrapText(ctx, currentProphecy.title, W / 2, 470, W - 200, 48);
+
+            // Uzun Kehanet Metni
+            ctx.fillStyle = '#1A1A1A';
+            ctx.font = '500 25px "Plus Jakarta Sans", Arial, sans-serif';
+            const fullText = `“${buildPersonalizedText(currentProphecy, currentUserName)}”`;
+            wrapText(ctx, fullText, W / 2, afterTitleY + 34, W - 190, 40);
+
+            // 4 Bilgi Kutusu (2x2 Grid)
+            const gridTop = 790;
+            const boxW = 435;
+            const boxH = 112;
+            const gap = 24;
+            const startX = (W - (boxW * 2 + gap)) / 2;
+
+            const items = [
+                { label: 'UĞURLU TARİH', value: currentProphecy.luckyDate, highlight: true },
+                { label: 'UĞURLU SAYI', value: currentProphecy.luckyNum, highlight: false },
+                { label: 'UĞURLU MAÇ GÜNÜN', value: currentProphecy.luckyDay, highlight: false },
+                { label: 'TOTEMİN', value: currentProphecy.totem, highlight: false }
+            ];
+
+            items.forEach((item, idx) => {
+                const col = idx % 2;
+                const row = Math.floor(idx / 2);
+                const bx = startX + col * (boxW + gap);
+                const by = gridTop + row * (boxH + gap);
+
+                ctx.fillStyle = item.highlight ? '#FBF3DC' : '#FFFFFF';
+                ctx.fillRect(bx, by, boxW, boxH);
+                ctx.strokeStyle = item.highlight ? '#C99A2E' : 'rgba(201, 154, 46, 0.55)';
+                ctx.lineWidth = item.highlight ? 2.5 : 1.5;
+                ctx.strokeRect(bx, by, boxW, boxH);
+
+                ctx.fillStyle = '#9A7014';
+                ctx.font = '700 16px "Plus Jakarta Sans", Arial, sans-serif';
+                ctx.fillText(item.label, bx + boxW / 2, by + 36);
+
+                ctx.fillStyle = item.highlight ? '#8C1D24' : '#1A1A1A';
+                ctx.font = '600 20px "Plus Jakarta Sans", Arial, sans-serif';
+                wrapText(ctx, item.value, bx + boxW / 2, by + 70, boxW - 34, 24);
+            });
+
+            // 2027 Uğur & Enerji Çubukları
+            const energyTop = 1068;
+            const barLeft = startX;
+            const barW = boxW * 2 + gap;
+            const eRows = [
+                { label: 'Şampiyonluk Coşkusu', val: currentEnergies.champ },
+                { label: 'Derbi Şansı', val: currentEnergies.derby },
+                { label: 'Avrupa Ruhu', val: currentEnergies.europe }
+            ];
+
+            eRows.forEach((er, i) => {
+                const ry = energyTop + i * 44;
+                ctx.textAlign = 'left';
+                ctx.fillStyle = '#1A1A1A';
+                ctx.font = '600 19px "Plus Jakarta Sans", Arial, sans-serif';
+                ctx.fillText(er.label, barLeft, ry);
+
+                ctx.textAlign = 'right';
+                ctx.fillStyle = '#8C1D24';
+                ctx.font = '700 19px "Plus Jakarta Sans", Arial, sans-serif';
+                ctx.fillText(`${er.val}%`, barLeft + barW, ry);
+
+                // Track
+                ctx.fillStyle = 'rgba(201, 154, 46, 0.2)';
+                ctx.fillRect(barLeft, ry + 8, barW, 10);
+
+                // Fill
+                const fillGrad = ctx.createLinearGradient(barLeft, 0, barLeft + barW, 0);
+                fillGrad.addColorStop(0, '#9A7014');
+                fillGrad.addColorStop(0.5, '#C99A2E');
+                fillGrad.addColorStop(1, '#E2C15A');
+                ctx.fillStyle = fillGrad;
+                ctx.fillRect(barLeft, ry + 8, (barW * er.val) / 100, 10);
+            });
+
+            // Alt Doğrulama Kodu ve Barkod Çizgileri
+            const verifyY = 1230;
+            ctx.textAlign = 'left';
+            ctx.fillStyle = '#9A7014';
+            ctx.font = '700 14px "Plus Jakarta Sans", Arial, sans-serif';
+            ctx.fillText('VIP SERTİFİKA DOĞRULAMA KODU', startX, verifyY);
+            ctx.fillStyle = '#1A1A1A';
+            ctx.font = '800 22px "Plus Jakarta Sans", Arial, sans-serif';
+            ctx.fillText(currentCertCode, startX, verifyY + 28);
+
+            // Mini Altın Barkod
+            const bcPattern = [3, 1.5, 4, 2, 1.5, 3.5, 2, 4.5, 1.5, 3, 2, 4, 1.5, 3.5, 2, 4, 1.5, 3, 2, 4, 3];
+            let bxPos = startX + barW - 118;
+            bcPattern.forEach((bw, idx) => {
+                ctx.fillStyle = idx % 2 === 0 ? '#9A7014' : '#C99A2E';
+                ctx.fillRect(bxPos, verifyY - 12, bw, 40);
+                bxPos += bw + 2.5;
+            });
+
+            // Alt İmza
+            ctx.textAlign = 'center';
+            ctx.fillStyle = '#9A7014';
+            ctx.font = '600 17px "Plus Jakarta Sans", Arial, sans-serif';
+            ctx.fillText('Sağlık, zarafet ve bol kupalı bir 2027 dileriz  •  ★ ★ ★ ★ ★', W / 2, 1295);
+
+            return new Promise((resolve) => {
+                c.toBlob((blob) => resolve(blob), 'image/jpeg', 0.94);
+            });
+        }
+
+        function triggerBlobDownload(blob, filename) {
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = filename;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            setTimeout(() => URL.revokeObjectURL(url), 1000);
+        }
+
+        async function saveAsJpg() {
+            const blob = await generateCardJpgBlob();
+            if (!blob) return;
+            triggerBlobDownload(blob, 'galatasaray-2027-fali.jpg');
+            showToast('JPG görsel kaydedildi!');
+        }
+
+        async function shareAsImage() {
+            const blob = await generateCardJpgBlob();
+            if (!blob) return;
+            const file = new File([blob], 'galatasaray-2027-fali.jpg', { type: 'image/jpeg' });
+            const shareText = `Galatasaray 2027 VIP Kehanetim (${currentProphecy.luckyDate}): ${currentProphecy.title}`;
+
+            if (navigator.canShare && navigator.canShare({ files: [file] })) {
+                try {
+                    await navigator.share({
+                        title: 'Galatasaray 2027 VIP Kahin',
+                        text: shareText,
+                        files: [file]
+                    });
+                    return;
+                } catch (err) {
+                    if (err && err.name === 'AbortError') return;
+                }
+            }
+
+            // Fallback: Görseli indir + metni panoya kopyala
+            triggerBlobDownload(blob, 'galatasaray-2027-fali.jpg');
+            const ta = document.createElement('textarea');
+            ta.value = `${shareText}\n\n"${buildPersonalizedText(currentProphecy, currentUserName)}"`;
+            ta.style.position = 'fixed';
+            ta.style.left = '-9999px';
+            document.body.appendChild(ta);
+            ta.select();
+            try { document.execCommand('copy'); } catch (e) {}
+            document.body.removeChild(ta);
+            showToast('JPG indirildi ve metin kopyalandı!');
+        }
+
+        function showToast(msg) {
+            toastMsg.textContent = msg;
+            toastEl.classList.add('show');
+            setTimeout(() => toastEl.classList.remove('show'), 2600);
+        }
+
+        // Olay Dinleyicileri
+        orbStage.addEventListener('click', openFromOrb);
+        orbStage.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                openFromOrb();
+            }
+        });
+        userNameInput.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                openFromOrb();
+            }
+        });
+        btnOpen.addEventListener('click', openFromOrb);
+        btnBack.addEventListener('click', goToHome);
+        btnSaveJpg.addEventListener('click', saveAsJpg);
+        btnShareImg.addEventListener('click', shareAsImage);
+
+        // =====================================================================
+        // CANVAS: HAFİF ALTIN PARILTILAR & KONFETİ
+        // =====================================================================
+        const bgCanvas = document.getElementById('bg-canvas');
+        const bgCtx = bgCanvas.getContext('2d');
+        const confettiCanvas = document.getElementById('confetti-canvas');
+        const cfCtx = confettiCanvas.getContext('2d');
+
+        let dust = [];
+        let confetti = [];
+
+        function resizeCanvas() {
+            bgCanvas.width = window.innerWidth;
+            bgCanvas.height = window.innerHeight;
+            confettiCanvas.width = window.innerWidth;
+            confettiCanvas.height = window.innerHeight;
+        }
+
+        class DustParticle {
+            constructor(init) { this.reset(init); }
+            reset(init) {
+                this.x = Math.random() * bgCanvas.width;
+                this.y = init ? Math.random() * bgCanvas.height : bgCanvas.height + 12;
+                this.r = Math.random() * 2 + 0.8;
+                this.vy = Math.random() * 0.28 + 0.08;
+                this.vx = (Math.random() - 0.5) * 0.14;
+                this.alpha = Math.random() * 0.38 + 0.12;
+                this.isStar = Math.random() > 0.8;
+            }
+            update() {
+                this.y -= this.vy;
+                this.x += this.vx;
+                if (this.y < -15) this.reset(false);
+            }
+            draw() {
+                bgCtx.save();
+                bgCtx.globalAlpha = this.alpha;
+                bgCtx.fillStyle = '#D4AF37';
+                if (this.isStar) {
+                    bgCtx.font = `${this.r * 5}px serif`;
+                    bgCtx.fillText('✦', this.x, this.y);
+                } else {
+                    bgCtx.beginPath();
+                    bgCtx.arc(this.x, this.y, this.r, 0, Math.PI * 2);
+                    bgCtx.fill();
+                }
+                bgCtx.restore();
+            }
+        }
+
+        function fireConfetti(count = 100) {
+            const colors = ['#D4AF37', '#E6C86E', '#B8860B', '#8C1D24', '#F5E6B3'];
+            const ox = confettiCanvas.width / 2;
+            const oy = Math.min(confettiCanvas.height * 0.32, 260);
+            for (let i = 0; i < count; i++) {
+                const angle = Math.random() * Math.PI * 2;
+                const speed = Math.random() * 11 + 4;
+                confetti.push({
+                    x: ox, y: oy,
+                    w: Math.random() * 9 + 4, h: Math.random() * 5 + 3,
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    vx: Math.cos(angle) * speed,
+                    vy: Math.sin(angle) * speed - 4,
+                    rot: Math.random() * 360,
+                    vRot: (Math.random() - 0.5) * 12,
+                    gravity: 0.24, drag: 0.985, opacity: 1
+                });
+            }
+        }
+
+        function animate() {
+            bgCtx.clearRect(0, 0, bgCanvas.width, bgCanvas.height);
+            for (let i = 0; i < dust.length; i++) {
+                dust[i].update();
+                dust[i].draw();
+            }
+
+            cfCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+            for (let i = confetti.length - 1; i >= 0; i--) {
+                const c = confetti[i];
+                c.vx *= c.drag; c.vy *= c.drag; c.vy += c.gravity;
+                c.x += c.vx; c.y += c.vy; c.rot += c.vRot; c.opacity -= 0.008;
+
+                cfCtx.save();
+                cfCtx.translate(c.x, c.y);
+                cfCtx.rotate((c.rot * Math.PI) / 180);
+                cfCtx.globalAlpha = Math.max(0, c.opacity);
+                cfCtx.fillStyle = c.color;
+                cfCtx.fillRect(-c.w / 2, -c.h / 2, c.w, c.h);
+                cfCtx.restore();
+
+                if (c.opacity <= 0 || c.y > confettiCanvas.height + 24) {
+                    confetti.splice(i, 1);
+                }
+            }
+            requestAnimationFrame(animate);
+        }
+
+        window.addEventListener('resize', resizeCanvas);
+        window.onload = function () {
+            resizeCanvas();
+            const count = window.innerWidth < 640 ? 32 : 60;
+            for (let i = 0; i < count; i++) {
+                dust.push(new DustParticle(true));
+            }
+            updateCounters();
+            animate();
+        };
+    </script>
+</body>
+</html>
