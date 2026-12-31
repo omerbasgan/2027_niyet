@@ -33,6 +33,16 @@
       overflow-x: hidden;
     }
 
+    /* Konfeti / Yıldız Canvas */
+    #confettiCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 50;
+    }
+
     .app-container {
       width: 100%;
       max-width: 680px;
@@ -40,15 +50,15 @@
       z-index: 2;
     }
 
-    .screen { display: none; animation: fadeIn 0.4s ease forwards; }
+    .screen { display: none; animation: fadeIn 0.45s ease forwards; }
     .screen.active { display: block; }
 
     @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(12px); }
+      from { opacity: 0; transform: translateY(14px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
-    .intro-card {
+    .intro-card, .loading-card {
       background: #FFFFFF;
       border: 1.5px solid var(--border-gold);
       border-radius: 28px;
@@ -80,6 +90,7 @@
 
     .subtitle { font-size: 14px; color: var(--text-muted); margin-bottom: 24px; }
 
+    /* SVG KÜRE */
     .orb-wrapper {
       width: 240px;
       height: 240px;
@@ -89,11 +100,6 @@
     }
 
     .orb-wrapper:hover { transform: scale(1.04); }
-    .orb-wrapper.spinning #orbRings { animation: spinFast 0.8s linear infinite; }
-    .orb-wrapper.spinning .orb-svg {
-      filter: drop-shadow(0 0 26px rgba(201, 154, 46, 0.75));
-      transform: scale(1.05);
-    }
 
     .orb-svg {
       width: 100%;
@@ -102,10 +108,55 @@
       transition: all 0.3s ease;
     }
 
-    #orbRings { transform-origin: 120px 120px; animation: spinSlow 18s linear infinite; }
+    .orb-rings-slow { transform-origin: 120px 120px; animation: spinSlow 18s linear infinite; }
+    .orb-rings-fast { transform-origin: 120px 120px; animation: spinFast 1.2s linear infinite; }
+    .orb-rings-reverse { transform-origin: 120px 120px; animation: spinReverse 2.2s linear infinite; }
+
+    .orb-pulse {
+      animation: pulseGlow 1.3s ease-in-out infinite alternate;
+    }
 
     @keyframes spinSlow { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
-    @keyframes spinFast { from { transform: rotate(0deg); } to { transform: rotate(720deg); } }
+    @keyframes spinFast { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    @keyframes spinReverse { from { transform: rotate(360deg); } to { transform: rotate(0deg); } }
+    @keyframes pulseGlow {
+      from { filter: drop-shadow(0 0 14px rgba(201, 154, 46, 0.35)); transform: scale(0.98); }
+      to { filter: drop-shadow(0 0 34px rgba(201, 154, 46, 0.85)); transform: scale(1.05); }
+    }
+
+    /* Yükleme / Fal Bakılma Aşamaları */
+    .loading-status {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 22px;
+      color: var(--gold-dark);
+      margin-bottom: 10px;
+      min-height: 32px;
+    }
+
+    .loading-sub {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 20px;
+      min-height: 20px;
+    }
+
+    .loading-track {
+      width: 100%;
+      max-width: 340px;
+      height: 8px;
+      background: #EFE7D4;
+      border-radius: 999px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+
+    .loading-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #E2C15A 0%, #B8860B 100%);
+      border-radius: 999px;
+      transition: width 0.55s ease;
+    }
 
     .inputs-row {
       display: grid;
@@ -150,8 +201,7 @@
       box-shadow: 0 10px 24px rgba(184, 134, 11, 0.3);
     }
 
-    .btn-primary:disabled { opacity: 0.7; cursor: wait; }
-
+    /* 3. EKRAN: FAL KARTI */
     .prophecy-card {
       background: #FFFFFF;
       border: 2px solid var(--gold-main);
@@ -215,8 +265,8 @@
     }
 
     .prophecy-text {
-      font-size: 16px;
-      line-height: 1.75;
+      font-size: 15.5px;
+      line-height: 1.82;
       color: #242424;
       text-align: center;
       font-weight: 500;
@@ -368,8 +418,10 @@
   </style>
 </head>
 <body>
+  <canvas id="confettiCanvas"></canvas>
+
   <div class="app-container">
-    <!-- 1. EKRAN -->
+    <!-- 1. EKRAN: GİRİŞ -->
     <section id="introScreen" class="screen active">
       <div class="intro-card">
         <div class="badge-top">Galatasaray • 2027 Özel</div>
@@ -386,7 +438,7 @@
                 <stop offset="100%" stop-color="#C99A2E" />
               </radialGradient>
             </defs>
-            <g id="orbRings">
+            <g class="orb-rings-slow">
               <circle cx="120" cy="120" r="108" fill="none" stroke="#C99A2E" stroke-width="2" stroke-dasharray="10 8" opacity="0.7" />
               <circle cx="120" cy="120" r="100" fill="none" stroke="#E2C15A" stroke-width="1.2" opacity="0.6" />
             </g>
@@ -425,7 +477,46 @@
       </div>
     </section>
 
-    <!-- 2. EKRAN -->
+    <!-- 2. EKRAN: ANİMASYONLU FAL BAKMA EKRANI -->
+    <section id="loadingScreen" class="screen">
+      <div class="loading-card">
+        <div class="badge-top">Kahin Küresi Çalışıyor</div>
+        <div class="orb-wrapper" style="cursor: default;">
+          <svg class="orb-svg orb-pulse" viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <radialGradient id="goldBallLoad" cx="38%" cy="32%" r="65%">
+                <stop offset="0%" stop-color="#FFFFFF" />
+                <stop offset="50%" stop-color="#FAF4E4" />
+                <stop offset="85%" stop-color="#E7CF86" />
+                <stop offset="100%" stop-color="#C99A2E" />
+              </radialGradient>
+            </defs>
+            <g class="orb-rings-fast">
+              <circle cx="120" cy="120" r="110" fill="none" stroke="#C99A2E" stroke-width="2.5" stroke-dasharray="14 10" />
+            </g>
+            <g class="orb-rings-reverse">
+              <circle cx="120" cy="120" r="98" fill="none" stroke="#E2C15A" stroke-width="2" stroke-dasharray="6 10" />
+            </g>
+            <circle cx="120" cy="120" r="86" fill="url(#goldBallLoad)" stroke="#C99A2E" stroke-width="3" />
+            <g fill="#C99A2E">
+              <polygon transform="translate(76, 86) scale(0.9)" points="0,-10 2.9,-3.1 10,-3.1 4.2,1.6 6.2,8.5 0,4.5 -6.2,8.5 -4.2,1.6 -10,-3.1 -2.9,-3.1" />
+              <polygon transform="translate(97, 74) scale(1.0)" points="0,-10 2.9,-3.1 10,-3.1 4.2,1.6 6.2,8.5 0,4.5 -6.2,8.5 -4.2,1.6 -10,-3.1 -2.9,-3.1" />
+              <polygon transform="translate(120, 68) scale(1.2)" points="0,-10 2.9,-3.1 10,-3.1 4.2,1.6 6.2,8.5 0,4.5 -6.2,8.5 -4.2,1.6 -10,-3.1 -2.9,-3.1" />
+              <polygon transform="translate(143, 74) scale(1.0)" points="0,-10 2.9,-3.1 10,-3.1 4.2,1.6 6.2,8.5 0,4.5 -6.2,8.5 -4.2,1.6 -10,-3.1 -2.9,-3.1" />
+              <polygon transform="translate(164, 86) scale(0.9)" points="0,-10 2.9,-3.1 10,-3.1 4.2,1.6 6.2,8.5 0,4.5 -6.2,8.5 -4.2,1.6 -10,-3.1 -2.9,-3.1" />
+            </g>
+            <text x="120" y="138" text-anchor="middle" font-family="Playfair Display, Georgia, serif" font-size="44" font-weight="700" fill="#9A7014" letter-spacing="2">2027</text>
+          </svg>
+        </div>
+        <div id="loadingStatus" class="loading-status">Enerjin okunuyor...</div>
+        <div id="loadingSub" class="loading-sub">Küre 2027 yılına odaklanıyor</div>
+        <div class="loading-track">
+          <div id="loadingFill" class="loading-fill"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. EKRAN: FAL KARTI -->
     <section id="prophecyScreen" class="screen">
       <div class="prophecy-card">
         <svg class="corner-svg corner-tl" viewBox="0 0 36 36"><path d="M2 34V10C2 5.6 5.6 2 10 2h24" fill="none" stroke="#C99A2E" stroke-width="2"/><circle cx="10" cy="10" r="3" fill="#E2C15A"/></svg>
@@ -505,31 +596,38 @@
   <div id="toast" class="toast"></div>
 
   <script>
-    // TAM 100 ADET FARKLI FAL (Kişinin Geleceği + Galatasaray Zaferleri Harmanlı)
+    // TAM 100 ADET FARKLI VE UZUN FAL (Kişinin Geleceği + Galatasaray Zaferleri Harmanlı)
     const gsOpenings = [
-      "2027 yılı senin için sarı-kırmızı bir zafer destanı olarak yazılacak.",
-      "5. yıldızın altın parıltısı 2027 boyunca tüm adımlarına ışık tutacak.",
-      "Avrupa gecelerinin o eşsiz büyüsü bu yıl senin kaderine dokunuyor.",
-      "RAMS Park'ta yankılanan her tezahürat, senin de büyük hayallerinin habercisi.",
-      "Derbi galibiyetlerinin getirdiği tarif edilemez mutluluk tüm yılki enerjini belirleyecek.",
-      "Aslan ruhu 2027'de senin en büyük rehberin ve şans kaynağın olacak.",
-      "Florya'nın huzuru ve Ali Sami Yen'in coşkusu bu yıl hayat dengeni kuracak.",
-      "2027'de şans tıpkı 90+3'te gelen mucizevi bir gol gibi senden yana dönecek.",
-      "Kupa törenindeki konfetiler gibi hayatına bolluk, neşe ve bereket yağacak.",
-      "Geceyi aydınlatan stat ışıkları gibi 2027 de senin önünü pırıl pırıl aydınlatıyor."
+      "2027 yılı senin için adeta sarı-kırmızı bir zafer destanı olarak yazılacak.",
+      "5. yıldızın altın parıltısı 2027 boyunca attığın tüm adımlara ve aldığın kararlara ışık tutacak.",
+      "Avrupa gecelerinin o eşsiz büyüsü ve tribün coşkusu bu yıl doğrudan senin kaderine dokunuyor.",
+      "RAMS Park'ta yankılanan her tezahürat, hayatındaki büyük hayallerin de gerçeğe dönüşeceğinin habercisi olacak.",
+      "Derbi galibiyetlerinin getirdiği tarif edilemez mutluluk, senin tüm 2027 yılı enerjini zirvede tutacak.",
+      "Aslan ruhu ve pes etmeyen karakterin 2027'de senin en büyük rehberin ve şans kaynağın olacak.",
+      "Florya'nın huzuru ve Ali Sami Yen'in görkemli coşkusu bu yıl senin hayat dengeni kusursuzca kuracak.",
+      "2027'de şans tıpkı 90+3. dakikada gelen mucizevi bir galibiyet golü gibi tam zamanında senden yana dönecek.",
+      "Şampiyonluk kupa törenindeki altın konfetiler gibi hayatına bolluk, neşe, sağlık ve bereket yağacak.",
+      "Geceyi aydınlatan stat ışıkları gibi 2027 de senin önünü pırıl pırıl aydınlatıp yeni yollar açacak."
     ];
 
     const personalThemes = [
-      "Özellikle bahar aylarında Galatasaray'ın şampiyonluk yürüyüşüyle eş zamanlı olarak kariyerinde ve maddi hedeflerinde beklediğin büyük müjde kapını çalacak.",
-      "Zorlu bir sürecin tam bitti dediğin anında hayatına yepyeni bir kapı açılacak; bu fırsat sana hem maddi rahatlama hem de büyük bir özgüven kazandıracak.",
-      "Yurt dışı bağlantılı bir fırsat, beklenmedik bir yolculuk veya büyük bir sıçrama 2027'nin en güzel sürprizi olacak; sen de kendi zafer kadehini kaldıracaksın.",
-      "Kalbinden geçen bir dilek ve sabırla beklediğin bir ilişki/iletişim haberi en görkemli şekilde sonuçlanacak; sevdiğin insanlarla bağın güçlenecek.",
-      "Emek verdiğin her işin karşılığını eksiksiz ve fazlasıyla alacaksın; yılın ikinci yarısında beklenmedik bir kazanç kapısı ve huzurlu bir düzen seni bekliyor.",
-      "Geçmişteki ufak pürüzleri tamamen geride bırakıp yepyeni ve tertemiz bir sayfa açıyorsun; çevrendeki insanlar pozitif enerjinle senden ilham alacak.",
-      "Kendi alanında rakiplerinin bir adım önüne geçeceğin, adının başarı ve liderlikle anılacağı parlak bir dönem başlıyor; büyük kupayı bu kez sen kaldıracaksın.",
-      "Aile içinde ve yakın çevrende büyük bir sevinç, kutlama ve birliktelik yaşanacak; uzaklardan gelecek güzel bir haber tüm haftanı bayram havasına çevirecek.",
-      "Uzun zamandır ertelediğin bir planı hayata geçirmek için yıldızlar en parlak dönemini yaşıyor; cesur adımlar attıkça açılamayacak hiçbir kapı kalmayacak.",
-      "İç huzurun ve kararlılığın zirveye çıkacağı bir yıl olacak; imkânsız gibi görünen bir konuda bile harika bir çözüm bulup herkesi şaşırtacaksın."
+      "Özellikle bahar aylarında Galatasaray'ın şampiyonluk yürüyüşüyle eş zamanlı olarak kariyerinde ve maddi hedeflerinde beklediğin o büyük müjde kapını çalacak. Uzun zamandır verdiğin emeklerin karşılığını fazlasıyla alırken, kendine duyduğun güven çevrendeki herkesi etkileyecek.",
+      "Zorlu bir sürecin tam bitti dediğin anında hayatına bambaşka ve çok güçlü bir kapı açılacak. Bu fırsat sana hem maddi anlamda büyük bir rahatlama hem de uzun zamandır aradığın iç huzuru beraberinde getirecek; sabrının ödülünü en güzel şekilde alacaksın.",
+      "Yurt dışı bağlantılı bir fırsat, beklenmedik bir yolculuk veya büyük bir kariyer sıçraması 2027'nin en güzel sürprizi olacak. Galatasaray'ın deplasman zaferlerini kutladığın akşamlarda sen de kendi hayatındaki bu büyük başarı için kadeh kaldıracaksın.",
+      "Kalbinden geçen bir dilek ve sabırla beklediğin bir iletişim haberi yılın ilk yarısında en görkemli şekilde sonuçlanacak. Sevdiğin insanlarla arandaki bağ daha da güçlenirken, aile içinde ve dost çevrende unutulmaz kutlamalar yaşanacak.",
+      "Emek verdiğin her işin karşılığını eksiksiz ve fazlasıyla alacağın bereketli bir dönem başlıyor. Yılın ikinci yarısında beklenmedik bir kazanç kapısı, yeni bir yatırım fırsatı veya seni çok rahatlatacak bir gelir artışı kapını çalacak.",
+      "Geçmişteki ufak pürüzleri ve seni yoran tüm düşünceleri tamamen geride bırakıp tertemiz bir sayfa açıyorsun. Bu yeni başlangıçta pozitif enerjinle çevrendeki insanlara ilham verecek, sana iyi gelecek çok değerli dostluklar kuracaksın.",
+      "Kendi alanında rakiplerinin bir adım önüne geçeceğin, adının başarı, güven ve liderlikle anılacağı parlak bir yıl seni bekliyor. Karşına çıkan kritik anlarda tıpkı büyük maçların oyuncusu gibi soğukkanlılığın ve zekanla fark yaratacaksın.",
+      "Aile içinde ve yakın çevrende büyük bir sevinç, birliktelik ve gurur anı yaşanacak. Uzaklardan gelecek sürpriz ve sevindirici bir haber tüm haftanı bayram havasına çevirecek; gözlerinin içinin güleceği hatıralar biriktireceksin.",
+      "Uzun zamandır ertelediğin bir planı hayata geçirmek için yıldızlar 2027'de en parlak dönemini yaşıyor. Cesur adımlar attıkça açılamayacak hiçbir kapı kalmayacak; içindeki Aslan'a güvendiğin sürece her engel bir fırsata dönüşecek.",
+      "İç huzurun, kararlılığın ve yaratıcılığın zirveye çıkacağı bir yıl olacak. İmkânsız gibi görünen bir konuda bile harika bir çözüm bulup herkesi şaşırtacak, hem maddi hem manevi anlamda kendini tamamlanmış hissedeceksin."
+    ];
+
+    const gsClosings = [
+      "Unutma; 2027'de zafer senin doğanda var ve sarı-kırmızı şans hep arkanda.",
+      "Kupa töreni yaklaştığında sen de kendi hayatındaki en güzel ödülü ellerine alacaksın.",
+      "Galatasaray zafer gecelerinde hissettiğin o eşsiz gurur tüm yılına eşlik edecek.",
+      "5 yıldızın bereketi, sağlığı ve neşesi 2027 boyunca seninle olsun."
     ];
 
     const luckyDates = [
@@ -559,13 +657,12 @@
       "Maçtan 1 saat önce hazır olmak", "Kırmızı bir kalem taşımak"
     ];
 
-    // 10 x 10 = 100 Benzersiz Kombinasyon
     const PROPHECIES = [];
     for (let i = 0; i < gsOpenings.length; i++) {
       for (let j = 0; j < personalThemes.length; j++) {
         const idx = i * 10 + j;
         PROPHECIES.push({
-          text: `${gsOpenings[i]} ${personalThemes[j]} Galatasaray'ın zafer gecelerinde hissettiğin o eşsiz gurur ve mutluluk 2027 boyunca senin de hayatına eşlik edecek.`,
+          text: `${gsOpenings[i]} ${personalThemes[j]} ${gsClosings[idx % gsClosings.length]}`,
           date: luckyDates[(idx * 3 + i) % luckyDates.length],
           number: luckyNumbers[(idx * 7 + j) % luckyNumbers.length],
           matchDay: luckyMatchDays[(idx + i) % luckyMatchDays.length],
@@ -578,6 +675,7 @@
     let currentProphecyData = null;
 
     const introScreen = document.getElementById('introScreen');
+    const loadingScreen = document.getElementById('loadingScreen');
     const prophecyScreen = document.getElementById('prophecyScreen');
     const orbWrapper = document.getElementById('orbWrapper');
     const revealBtn = document.getElementById('revealBtn');
@@ -587,6 +685,45 @@
       toastEl.textContent = msg;
       toastEl.classList.add('show');
       setTimeout(() => toastEl.classList.remove('show'), 2500);
+    }
+
+    function fireGoldConfetti() {
+      const canvas = document.getElementById('confettiCanvas');
+      const ctx = canvas.getContext('2d');
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+
+      const colors = ['#D4AF37', '#F2D06B', '#9A7014', '#C41E3A', '#FDB912'];
+      const particles = Array.from({ length: 75 }, () => ({
+        x: canvas.width / 2,
+        y: canvas.height / 2,
+        vx: (Math.random() - 0.5) * 14,
+        vy: (Math.random() - 0.75) * 14,
+        size: 5 + Math.random() * 6,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        life: 1
+      }));
+
+      function animate() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        let alive = false;
+        for (const p of particles) {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += 0.28;
+          p.life -= 0.016;
+          if (p.life > 0) {
+            alive = true;
+            ctx.globalAlpha = p.life;
+            ctx.fillStyle = p.color;
+            ctx.fillRect(p.x, p.y, p.size, p.size * 0.7);
+          }
+        }
+        ctx.globalAlpha = 1;
+        if (alive) requestAnimationFrame(animate);
+        else ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+      animate();
     }
 
     function getUniqueProphecyIndex(userName, zodiac) {
@@ -607,11 +744,31 @@
     }
 
     function openProphecy() {
-      revealBtn.disabled = true;
-      orbWrapper.classList.add('spinning');
-
       const userName = (document.getElementById('userNameInput').value || '').trim() || 'Büyük Galatasaraylı';
       const zodiac = document.getElementById('zodiacSelect').value || '';
+
+      introScreen.classList.remove('active');
+      loadingScreen.classList.add('active');
+
+      const statusEl = document.getElementById('loadingStatus');
+      const subEl = document.getElementById('loadingSub');
+      const fillEl = document.getElementById('loadingFill');
+
+      const steps = [
+        { pct: 22, title: `${userName} için enerjin okunuyor...`, sub: zodiac ? `${zodiac} burcunun 2027 yörüngesi taranıyor` : 'Yıldız haritan hazırlanıyor' },
+        { pct: 52, title: '5 yıldızın dizilimi inceleniyor...', sub: 'Sarı-kırmızı şans dalgaları birleşiyor' },
+        { pct: 80, title: '2027 zaferleri harmanlanıyor...', sub: 'Uğurlu tarih, sayı ve totemin belirleniyor' },
+        { pct: 100, title: 'VIP sertifikan mühürleniyor...', sub: 'Kehanet açılmak üzere!' }
+      ];
+
+      fillEl.style.width = '5%';
+      steps.forEach((step, idx) => {
+        setTimeout(() => {
+          fillEl.style.width = `${step.pct}%`;
+          statusEl.textContent = step.title;
+          subEl.textContent = step.sub;
+        }, idx * 650);
+      });
 
       setTimeout(() => {
         const idx = getUniqueProphecyIndex(userName, zodiac);
@@ -648,11 +805,9 @@
         document.getElementById('valDerby').textContent = `${derby}%`;
         document.getElementById('valEuro').textContent = `${euro}%`;
 
-        orbWrapper.classList.remove('spinning');
-        revealBtn.disabled = false;
-
-        introScreen.classList.remove('active');
+        loadingScreen.classList.remove('active');
         prophecyScreen.classList.add('active');
+        fireGoldConfetti();
 
         document.getElementById('barChamp').style.width = '0%';
         document.getElementById('barDerby').style.width = '0%';
@@ -661,8 +816,8 @@
           document.getElementById('barChamp').style.width = `${champ}%`;
           document.getElementById('barDerby').style.width = `${derby}%`;
           document.getElementById('barEuro').style.width = `${euro}%`;
-        }, 80);
-      }, 900);
+        }, 100);
+      }, 2800);
     }
 
     function backToIntro() {
@@ -724,27 +879,28 @@
 
       ctx.fillStyle = '#C99A2E';
       ctx.font = 'bold 42px Arial, sans-serif';
-      ctx.fillText('★  ★  ★  ★  ★', w / 2, 130);
+      ctx.fillText('★  ★  ★  ★  ★', w / 2, 120);
 
       ctx.fillStyle = '#9A7014';
       ctx.font = 'bold 26px Arial, sans-serif';
-      ctx.fillText('GALATASARAY 2027 VIP KAHİN', w / 2, 195);
+      ctx.fillText('GALATASARAY 2027 VIP KAHİN', w / 2, 182);
 
       const headerTitle = data.zodiac ? `${data.userName} • ${data.zodiac}` : data.userName;
       ctx.fillStyle = '#1A1A1A';
-      ctx.font = 'bold 48px Georgia, serif';
-      ctx.fillText(headerTitle, w / 2, 265);
+      ctx.font = 'bold 46px Georgia, serif';
+      ctx.fillText(headerTitle, w / 2, 248);
 
       ctx.strokeStyle = '#C99A2E';
       ctx.lineWidth = 2;
       ctx.beginPath();
-      ctx.moveTo(280, 310);
-      ctx.lineTo(w - 280, 310);
+      ctx.moveTo(280, 290);
+      ctx.lineTo(w - 280, 290);
       ctx.stroke();
 
+      // Uzun fal metni
       ctx.fillStyle = '#242424';
-      ctx.font = '500 30px Arial, sans-serif';
-      wrapCanvasText(ctx, data.text, w / 2, 385, w - 190, 48);
+      ctx.font = '500 26px Arial, sans-serif';
+      wrapCanvasText(ctx, data.text, w / 2, 355, w - 180, 42);
 
       const drawBox = (x, y, bw, bh, label, value) => {
         ctx.fillStyle = '#FAF7F0';
@@ -763,10 +919,10 @@
         wrapCanvasText(ctx, value, x + bw / 2, y + 70, bw - 30, 26);
       };
 
-      drawBox(105, 860, 420, 106, 'Uğurlu Tarih', data.date);
-      drawBox(555, 860, 420, 106, 'Uğurlu Sayı', data.number);
-      drawBox(105, 990, 420, 106, 'Uğurlu Maç Günün', data.matchDay);
-      drawBox(555, 990, 420, 106, 'Totemin', data.totem);
+      drawBox(105, 890, 420, 106, 'Uğurlu Tarih', data.date);
+      drawBox(555, 890, 420, 106, 'Uğurlu Sayı', data.number);
+      drawBox(105, 1018, 420, 106, 'Uğurlu Maç Günün', data.matchDay);
+      drawBox(555, 1018, 420, 106, 'Totemin', data.totem);
 
       ctx.textAlign = 'center';
       ctx.fillStyle = '#9A7014';
@@ -774,16 +930,16 @@
       ctx.fillText(
         `Şampiyonluk Coşkusu: %${data.champ}   •   Derbi Şansı: %${data.derby}   •   Avrupa Ruhu: %${data.euro}`,
         w / 2,
-        1160
+        1178
       );
 
       ctx.fillStyle = '#1A1A1A';
       ctx.font = 'bold 22px monospace';
-      ctx.fillText(`SERTİFİKA NO: ${data.certCode}`, w / 2, 1220);
+      ctx.fillText(`SERTİFİKA NO: ${data.certCode}`, w / 2, 1230);
 
       ctx.fillStyle = '#666666';
       ctx.font = '500 19px Arial, sans-serif';
-      ctx.fillText('2027 Şampiyonluk Yılı • Özel Hatıra Belgesi', w / 2, 1260);
+      ctx.fillText('2027 Şampiyonluk Yılı • Özel Hatıra Belgesi', w / 2, 1268);
 
       return canvas;
     }
